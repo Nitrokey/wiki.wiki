@@ -50,4 +50,6 @@ The objective of this project is to fix these shortcomings.
 
 **Priority**: Medium
 
+**Difficulty**: High
+
 Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocontroller.net/topic/237603), [3](https://www.mikrocontroller.net/topic/67047), [4](https://www.mikrocontroller.net/articles/Bootloader), [5](http://no-passwd.net/askbot/question/34/how-gnuk-supports-firmware-upgrade/)
