@@ -33,9 +33,9 @@ The objective of this project is to fix these shortcomings.
 * Update the client tool to support OCRA
 * Test
 
-**Priority**: High
+**Priority**: Medium
 
-**Difficulty**: High
+**Difficulty**: Medium
 
 ##Secure firmware update
 
@@ -104,7 +104,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 ##Android port
 
-**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App should be migrated to Android which includes changes to the GUI and maybe underlaying system.
+**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App should be migrated to Android which includes changes to the GUI and maybe underlaying system. This is an "early stage idea" and we haven't researched it very much. [This](http://stackoverflow.com/questions/9220265/android-ssl-with-a-smart-card-through-pkcs11) and [that](http://sourceforge.net/mailarchive/forum.php?thread_name=5162D60A.2060605%40cardcontact.de&forum_name=opensc-devel) links may be a starting point and the [Guardian Project](https://guardianproject.info/) may have some thoughts on this topic too. The key questions would be what needs to be done for the App on Android to access the Nitrokey? Ideally without rooting the ROM.
 
 **Tasks Involved**:
 * Plan how the GUI should look like; create mockups.
@@ -133,3 +133,70 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Difficulty**: High
 
+#OpenPGPjs integration
+
+**Description**: This project's goal is to update a [patch for OpenPGPjs](https://github.com/ppentchev/openpgpjs) and a related [Firefox Add-on](https://github.com/ppentchev/cryptostick.webcrypto). The patch enhances [OpenPGPjs](http://openpgpjs.org/) with a smart card interface which is usable with the Nitrokey. OpenPGPjs is an Open Source OpenPGP library in JavaScript so it can be used on virtually every device. It shall implement all the needed OpenPGP functionality in a JavaScript library, to reuse it in other projects and to provide example applications and browser plugins. It should allow you to sign, encrypt, decrypt, and verify any kind of data - in particular emails - as well as managing keys. Examples are [Mailvelope](http://www.mailvelope.com/), a browser plugin supporting various webmail services, and [rc_openpgpjs](http://qnrq.se/rc_openpgpjs_ending_seven_years_of_roundcube_insecurity/) which enhances the webmail system [Roundcube](http://roundcube.net/) by email encryption capabilities. The patch being available is a working prototype which needs updates and improvements to become mature.
+
+**Tasks involved**: 
+* Get familiar with OpenPGPjs and the patch
+* Rebase patch to latest OpenPGPjs version
+* Update Firefox add-on and provide comprehensive test case
+* Submit merge request and agree with OpenPGPjs community on further changes required
+
+**Priority**: High
+
+**Difficulty**: Medium
+
+
+##Linux LUKS integration
+LUKS is a file system encryption solution for Linux. It should be enhanced so that it can be unlocked with the Nitrokey. An important aspect is, that for full-disk encryption of the PC's harddrive the Nitrokey would need to be used in pre-boot stage. At the current time the way to go is not clear and you would need to do some research first before starting implementation.
+
+**Tasks involved**: 
+* Research and evaluate existing options. (e.g. [TokenTube](http://sourceforge.net/projects/tokentube/) is a pre-boot enhancement to LUKS.)
+* Identify an approach how to bring in smart card support into pre-boot stage. 
+* Develop and agree plan to improve. 
+* Implement and test improvements. 
+* Create packaging for Linux distributions.
+* Create user documentation  incl. screen shots.   
+
+**Priority**: Medium
+
+**Difficulty**: High
+
+#Miscellaneous
+
+##PKCS#11 Cluster
+
+Simple PKCS#11 wrapper which schedules work among several Nitrokey (or other PKCS#11 smart cards).
+
+**Purpose**: To distribute signing/encryption tasks on a high-load server among several Nitrokeys efficiently without requiring a modification of the application. The wrapper should in fact be a PKCS#11 module itself so that it can be loaded by any application which supports PKCS#11.
+
+**Structure**: Application (e.g. Apache) <-> this PKCS#11 wrapper <=> several PKCS#11 Nitrokey driver (OpenSC) <=> several Nitrokey devices (hardware)
+
+**Functionality**: At startup all available Nitrokeys are detected. For the wrapper each device has an individual slot number but for the application it looks like a single device.
+
+A call of a PKCS#11 function (by the application) will be scheduled according to the following approach:
+The wrapper keeps a list of all available devices (their slots) and their state (busy, idle, optional: verified+idle). A new request (from the applicaction) is send by the wrapper to the next idle device. The list schedules the work even among the connected Nitrokeys, not always to the first one. If possible the wrapper always takes an idle device but doesn't wait for a device to become available.
+I understand the response would be linked to the appropriate request by the threat. Hence, the wrapper should be multithreaded.
+
+**Discussion point**: I think the APDU flow is: a Verify command comes first and afterwards a Sign or Encrypt command. If this is the case the internal list may need to use the third state verified+idle. The purpose of this state is that a Sign or Encrypt command is only send to a device which is verified already. If this is not the usual behaviour and instead the PIN comes together with the actual command, the third state may not be necessary. In other words:
+
+State flow A): idle --(verify)--> idle+verified --(sign/decrypt)--> busy --(retrieve response)--> idle
+
+State flow B): idle --(verify+sign/decrypt)--> busy --(retrieve response)--> idle
+
+**Exception case**: If a request from the application is received and no device is idle, I think the wrapper should report an error message back to the application, according to PKCS#11 specification. But you may suggest a better behaviour.
+
+**Commands**: Primarily I see Verify, Sign, and Encrypt commands. Key generation command should be rejected ("not allowed in cluster mode") because it would result in an inconsistent state where one device has another key than the others. Commands to initialize/configure the Nitrokey are optional and may be ignored if this reduces the implementation effort. Please advise.
+
+The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Helper might be the right tool to integrate this feature. It should be assumed that all Nitrokeys are equipped with identical keys and passwords.
+
+**Optional**:
+* Init parameter: path to load any PKCS#11 driver. Rather than Nitrokey specific, use any PKCS#11 device for the given driver
+* Init parameter: path to configuration file which specifies the allowed and disallowed devices by serial number as well as default behaviour (accept or reject new devices)
+* Connected and disconnected devices are detected online without restarting the wrapper
+* Configuration/initialization of all devices within a cluster 
+
+**Priority**: Medium
+
+**Difficulty**: High
