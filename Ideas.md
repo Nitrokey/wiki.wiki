@@ -3,7 +3,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 #Firmware Enhancements
 
 ## Support for Universal 2nd Factor (U2F, FIDO Alliance)
-**Description**: Implement support for the FIDO Alliance's U2F token.
+**Description**: Implement support for the [FIDO Alliance's U2F](http://fidoalliance.org/specifications) in Nitrokey.
 
 **Tasks Involved**:
 * Get familiar with the U2F specification
@@ -56,9 +56,9 @@ The objective of this project is to fix these shortcomings.
 
 Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocontroller.net/topic/237603), [3](https://www.mikrocontroller.net/topic/67047), [4](https://www.mikrocontroller.net/articles/Bootloader), [5](http://no-passwd.net/askbot/question/34/how-gnuk-supports-firmware-upgrade/)
 
-##One Time Passwords for GNUK
+##Migrate One Time Passwords to GNUK
 
-**Description**: Migrate the existing One Time Password (OTP) feature to GNUK. OTP is a two-factor authentication mechanism which got some traction. It works with Gmail, Google Apps, Facebook, Dropbox, AWS and more. We implemented OTP on Nitrokey's firmware during GSOC 2012. Now we are planning to port this feature to GNUK firmware as well. GNUK will be used for a Nitrokey Light. Both systems are STM32 based.
+**Description**: Migrate the existing One Time Password (OTP) feature to [GNUK](http://www.fsij.org/category/gnuk.html). OTP is a two-factor authentication mechanism which got some traction. It works with Gmail, Google Apps, Facebook, Dropbox, AWS and more. We implemented OTP on Nitrokey's firmware during GSOC 2012. Now we are planning to port this feature to GNUK firmware as well. GNUK will be used for a Nitrokey Light. Both systems are STM32 based.
 
 **Tasks Involved**:
 * Get familiar with Nitrokey's firmware and GNUK.
