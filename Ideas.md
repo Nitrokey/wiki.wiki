@@ -259,15 +259,18 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 
 **Difficulty**: High
 
-##GnuPG without exclusive access
+##GnuPG peacefull coexistance with other software
 
-**Description**: Patch GnuPG so that it uses the smartcard in a shared manner without blocking other software from accessing them. 
+**Description**: Currently two significant problems occur when using GnuPG with smartcards:
+* GnuPG takes exclusive access of the smartcards, thus all the other application cannot use it at the same time
+* There is a collision between GnuPG and gnome-keyring-daemon. The workarround until now it to kill gnome-keyring-daemon.
 
 **Tasks Involved**:
-* Get familiar with the neccessary parts of GnuPG source
-* Patch and test
+* Get familiar with the neccessary parts of GnuPG and gnome-keyring-daemon source 
+* Change the exclusive access to shared
 * Research for possible implications of the shared behaviour (eg: while generating keys). Maybe some scenarios really need an exclusive access scheme.
-* Get in touch with the GnuPG developers and push your patch
+* Find a proper solution for the gnome-keyring-daemon issue
+* Get in touch with the GnuPG and Gnome developers and push your patches
 
 **Priority**: High
 
