@@ -232,7 +232,7 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 
 **Description**: Develop an emulated Nitrokey device. The emulated device should work as if a real device was plugged-in to the host. 
 
-**Tasks involved**: 
+**Tasks Involved**: 
 * Research possible designs and solutions. One possible solution is to use qemu (and QDEV). Another could be to create a linux device driver.
 * Implement the OpenPGP smartcard functionallity. Gnuk project might be a good starting point for this.
 * Integrate Nitrokey's firmware with the software-only OpenPGP smartcard.
@@ -241,3 +241,17 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 **Priority**: Medium
 
 **Difficulty**: High
+
+##GnuPG without exclusive access
+
+** Description**: Patch GnuPG so that it uses the smartcard in a shared manner without blocking other software from accessing them. 
+
+** Tasks Involved**:
+* Get familiar with the neccessary parts of GnuPG source
+* Patch and test
+* Research for possible implications of the shared behaviour (eg: while generating keys). Maybe some scenarios really need an exclusive access scheme.
+* Get in touch with the GnuPG developers and push your patch
+
+**Priority**: High
+
+**Difficulty**: Medium
