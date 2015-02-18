@@ -87,6 +87,18 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 #Application and Integration
 
+##Integrate firmware update functionallity to the App
+**Description**: Develop a solution to update the firmware from the App, so that the user avoid of the usage of third party tools
+
+**Tasks Involved**:
+* Until now the dfu-programmer was used. Get familiar with it's source code and extract the needed funtionallity
+* Port the functionallity to the App. 
+* Test
+
+**Priority**: High
+
+**Difficulty**: Low
+
 ##GUI Optimization
 
 **Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App looks a bit odd and should be improved to a perfect look and to provide a super-easy user experience. As a starting point you may want to take a look to the existing [tickets](https://www.assembla.com/spaces/cryptostick/tickets), the ones assigned to the UI.
