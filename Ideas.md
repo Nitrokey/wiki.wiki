@@ -85,6 +85,25 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Difficulty**: High
 
+##Nitrokey Storage Enhancements
+
+**Description**: The Nitrokey Storage is our Atmel-based device. Its firmware should be enhanced with the following functionality:
+* The firmware compiles with Atmel's own compiler on Windows. Create Makefiles (and potentially do necessary changes to the source) so that it compiles with GCC.
+* The encrypted volume of the Nitrokey should be automatically locked when the volume is idle for 10 minutes. Some operating systems regularly access the filesystem. An algorithm should be developed to detect when the volume is idle and unrelevant accesses to the volume should be recognized.
+* Hidden volumes should be created without damaging data on the primary encrypted volume. This requires to recognize the available areas of the volume. An algorithm should be developed to detect the maximum available space of the volume without damaging any data.
+
+**Tasks Involved**: 
+* Get familiar with the firmware of Storage
+* Test how different operating systems and different file systems are accessed
+* develop solutions and agree with mentor
+* Implement
+* Test
+
+**Priority**: Medium
+
+**Difficulty**: High
+
+
 #Application and Integration
 
 ##Firmware update functionality for Nitrokey App
@@ -109,7 +128,6 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 * Add a "wizard" to initialize Nitrokey devices
 * Fix [tray icon issue](https://www.assembla.com/spaces/cryptostick/tickets/99#/activity/ticket:). The tray icon's appearance is 'unstable' under Ubuntu.
 * Optimize GUI
-* Migrate to Android, change App where necessary
 * Test
 
 **Priority**: High
@@ -135,7 +153,7 @@ Possible solutions could be:
 
 ##Android port
 
-**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App should be migrated to Android which includes changes to the GUI and maybe underlaying system. This is an "early stage idea" and we haven't researched it very much. [This](http://stackoverflow.com/questions/9220265/android-ssl-with-a-smart-card-through-pkcs11) and [that](http://sourceforge.net/mailarchive/forum.php?thread_name=5162D60A.2060605%40cardcontact.de&forum_name=opensc-devel) links may be a starting point and the [Guardian Project](https://guardianproject.info/) may have some thoughts on this topic too. The key questions would be what needs to be done for the App on Android to access the Nitrokey? Ideally without rooting the ROM.
+**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App should be migrated to Android which includes changes to the GUI and maybe underlaying system. This is an "early stage idea" and we haven't researched it very much. [This](http://stackoverflow.com/questions/9220265/android-ssl-with-a-smart-card-through-pkcs11) and [that](http://sourceforge.net/mailarchive/forum.php?thread_name=5162D60A.2060605%40cardcontact.de&forum_name=opensc-devel) links may be a starting point and the [Guardian Project](https://guardianproject.info/) may have some thoughts on this topic too. [Seek-for-Android](https://code.google.com/p/seek-for-android/) is shipped with most NFC-capable Android phones and may be used. [OpenKeychain](http://www.openkeychain.org/) is an GPG-like Android app which works with Yubikey NFC already. It should be relatively easy to extend it to work with the Nitrokey via USB. The key questions would be what needs to be done for the App on Android to access the Nitrokey? Ideally without rooting the ROM.
 
 **Tasks Involved**:
 * Plan how the GUI should look like; create mockups.
