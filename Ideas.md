@@ -260,9 +260,9 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 
 ##GnuPG without exclusive access
 
-** Description**: Patch GnuPG so that it uses the smartcard in a shared manner without blocking other software from accessing them. 
+**Description**: Patch GnuPG so that it uses the smartcard in a shared manner without blocking other software from accessing them. 
 
-** Tasks Involved**:
+**Tasks Involved**:
 * Get familiar with the neccessary parts of GnuPG source
 * Patch and test
 * Research for possible implications of the shared behaviour (eg: while generating keys). Maybe some scenarios really need an exclusive access scheme.
