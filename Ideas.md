@@ -91,7 +91,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Description**: Develop a solution to update the firmware from the App, so that the user avoid of the usage of third party tools
 
 **Tasks Involved**:
-* Until now the dfu-programmer was used. Get familiar with it's source code and extract the needed funtionallity
+* Until now the [dfu-programmer](https://dfu-programmer.github.io/) was used. Get familiar with it's source code and extract the needed funtionallity
 * Port the functionallity to the App. 
 * Test
 
