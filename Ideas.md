@@ -106,6 +106,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Tasks Involved**:
 * Plan how to improve the user experience; create mockups.
 * Add a "wizard" to initialize Nitrokey devices
+* Fix tray icon issue. The tray icon is appearence is 'unstable' under Ubuntu
 * Optimize GUI
 * Migrate to Android, change App where necessary
 * Test
