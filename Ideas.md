@@ -87,15 +87,16 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 #Application and Integration
 
-##Integrate firmware update functionallity to the App
-**Description**: Develop a solution to update the firmware from the App, so that the user avoid of the usage of third party tools
+##Firmware update functionality for Nitrokey App
+**Description**: Develop a solution to update the firmware from the Nitrokey App, so that the user doesn't need to use a third party tool for updating.
 
 **Tasks Involved**:
-* Until now the [dfu-programmer](https://dfu-programmer.github.io/) was used. Get familiar with it's source code and extract the needed funtionallity
-* Port the functionallity to the App. 
+* Until now the [dfu-programmer](https://dfu-programmer.github.io/) was used. Get familiar with it's source code and extract the needed functionality
+* Integrate the functionality into the App
 * Test
+* Add an auto-update functionality to the Nitrokey App itself. Whenever a new binary is published on the project website, the App should notify the user and (after a user confirmation) automatically update itself. This functionality should be disabled when the App is packaged as part of a Linux distribution.
 
-**Priority**: High
+**Priority**: Medium
 
 **Difficulty**: Low
 
@@ -123,11 +124,12 @@ Possible solutions could be:
 * Manage from one App. This approach will need to create an abstraction of the 'device', and proper refactoring of the App will follow.
 
 **Tasks Involved**:
+* Understand how App and device communicate
 * Design and agree to a solution with the mentor.
 * Implement
 * Test
 
-**Priority**: Mediumn
+**Priority**: Medium
 
 **Difficulty**: Medium
 
@@ -144,6 +146,25 @@ Possible solutions could be:
 **Priority**: Medium
 
 **Difficulty**: Medium
+
+
+##GnuPG to peacefully coexist with other software
+
+**Description**: Currently two significant problems occur when using GnuPG with smartcards:
+* GnuPG takes exclusive access of the smartcard, thus all the other application cannot use it at the same time
+* There is a collision between GnuPG and gnome-keyring-daemon. The workaround until now it to kill gnome-keyring-daemon.
+
+**Tasks Involved**:
+* Get familiar with the necessary parts of GnuPG and gnome-keyring-daemon source 
+* Change GnuPG's exclusive access to shared access
+* Research and test for possible implications of the shared behaviour (eg: while generating keys). Maybe some scenarios really need an exclusive access scheme. Do performance tests.
+* Find a proper solution for the gnome-keyring-daemon issue
+* Get in touch with the GnuPG and Gnome developers and push your patches
+
+**Priority**: High
+
+**Difficulty**: Medium
+
 
 ##Secure eCash Server based on MirageOS
 
@@ -230,48 +251,16 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 
 **Difficulty**: High
 
-##Linux LUKS integration
-LUKS is a file system encryption solution for Linux. It should be enhanced so that it can be unlocked with the Nitrokey. An important aspect is, that for full-disk encryption of the PC's harddrive the Nitrokey would need to be used in pre-boot stage. At the current time the way to go is not clear and you would need to do some research first before starting implementation.
-
-**Tasks involved**: 
-* Research and evaluate existing options. (e.g. [TokenTube](http://sourceforge.net/projects/tokentube/) is a pre-boot enhancement to LUKS.)
-* Identify an approach how to bring in smart card support into pre-boot stage. 
-* Develop and agree plan to improve. 
-* Implement and test improvements. 
-* Create packaging for Linux distributions.
-* Create user documentation  incl. screen shots.   
-
-**Priority**: Medium
-
-**Difficulty**: High
-
 ##Device emulation
 
 **Description**: Develop an emulated Nitrokey device. The emulated device should work as if a real device was plugged-in to the host. 
 
 **Tasks Involved**: 
 * Research possible designs and solutions. One possible solution is to use [Qemu](https://github.com/qemu/qemu) (and QDEV). Another could be to create a linux device driver.
-* Implement the OpenPGP smartcard functionallity. Gnuk project might be a good starting point for this.
+* Implement the OpenPGP smartcard functionality. Gnuk project might be a good starting point for this.
 * Integrate Nitrokey's firmware with the software-only OpenPGP smartcard.
-* Implement a device driver or qemu device (depending on the choosen approach) and test
+* Implement a device driver or qemu device (depending on the chosen approach) and test
 
 **Priority**: Medium
 
 **Difficulty**: High
-
-##GnuPG peacefull coexistance with other software
-
-**Description**: Currently two significant problems occur when using GnuPG with smartcards:
-* GnuPG takes exclusive access of the smartcards, thus all the other application cannot use it at the same time
-* There is a collision between GnuPG and gnome-keyring-daemon. The workarround until now it to kill gnome-keyring-daemon.
-
-**Tasks Involved**:
-* Get familiar with the neccessary parts of GnuPG and gnome-keyring-daemon source 
-* Change the exclusive access to shared
-* Research for possible implications of the shared behaviour (eg: while generating keys). Maybe some scenarios really need an exclusive access scheme.
-* Find a proper solution for the gnome-keyring-daemon issue
-* Get in touch with the GnuPG and Gnome developers and push your patches
-
-**Priority**: High
-
-**Difficulty**: Medium
