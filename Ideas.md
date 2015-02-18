@@ -114,6 +114,22 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Difficulty**: Low
 
+##Manage multiple devices from App
+
+**Description**: Design and develop a clear solution to manage multiple Nitrokey devices from the App.
+Possible solutions could be:
+* Multiple instances of the App. Use some system sharing mechanism to decide which device is communicating with which App instance
+* Manage from one App. This approach will need to create an abstraction of the 'device', and proper refactoring of the App will follow.
+
+**Tasks Involved**:
+* Design and agree to a solution with the mentor.
+* Implement
+* Test
+
+**Priority**: Mediumn
+
+**Difficulty**: Medium
+
 ##Android port
 
 **Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App should be migrated to Android which includes changes to the GUI and maybe underlaying system. This is an "early stage idea" and we haven't researched it very much. [This](http://stackoverflow.com/questions/9220265/android-ssl-with-a-smart-card-through-pkcs11) and [that](http://sourceforge.net/mailarchive/forum.php?thread_name=5162D60A.2060605%40cardcontact.de&forum_name=opensc-devel) links may be a starting point and the [Guardian Project](https://guardianproject.info/) may have some thoughts on this topic too. The key questions would be what needs to be done for the App on Android to access the Nitrokey? Ideally without rooting the ROM.
