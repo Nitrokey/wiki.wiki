@@ -200,3 +200,32 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 **Priority**: Medium
 
 **Difficulty**: High
+
+##Linux LUKS integration
+LUKS is a file system encryption solution for Linux. It should be enhanced so that it can be unlocked with the Nitrokey. An important aspect is, that for full-disk encryption of the PC's harddrive the Nitrokey would need to be used in pre-boot stage. At the current time the way to go is not clear and you would need to do some research first before starting implementation.
+
+**Tasks involved**: 
+* Research and evaluate existing options. (e.g. [TokenTube](http://sourceforge.net/projects/tokentube/) is a pre-boot enhancement to LUKS.)
+* Identify an approach how to bring in smart card support into pre-boot stage. 
+* Develop and agree plan to improve. 
+* Implement and test improvements. 
+* Create packaging for Linux distributions.
+* Create user documentation  incl. screen shots.   
+
+**Priority**: Medium
+
+**Difficulty**: High
+
+##Device emulation
+
+**Description**: Develop an emulated Nitrokey device. The emulated device should work as if a real device was plugged-in to the host. 
+
+**Tasks involved**: 
+* Research possible designs and solutions. One possible solution is to use qemu (and QDEV). Another could be to create a linux device driver.
+* Implement the OpenPGP smartcard functionallity. Gnuk project might be a good starting point for this.
+* Integrate Nitrokey's firmware with the software-only OpenPGP smartcard.
+* Implement a device driver or qemu device (depending on the choosen approach) and test
+
+**Priority**: Medium
+
+**Difficulty**: High
