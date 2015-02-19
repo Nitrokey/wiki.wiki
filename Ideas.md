@@ -18,6 +18,8 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 * [Secure eCash Server Based on MirageOS](#secure-ecash-server-based-on-mirageos)
 * [OpenPGP.js Integration](#openpgpjs-integration)
 * [Linux LUKS Integration](#linux-luks-integration)
+
+##Miscellaneous
 * [PKCS#11 Cluster](#pkcs11-cluster)
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
 * [U2F Enhanced for End-to-End Crypto](#u2f-enhanced-for-end-to-end-crypto)
