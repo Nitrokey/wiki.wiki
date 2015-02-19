@@ -25,7 +25,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 #Firmware Enhancements
 
 ## Support for Universal 2nd Factor (U2F, FIDO Alliance)
-**Description**: Implement support for the [FIDO Alliance's U2F](http://fidoalliance.org/specifications) in Nitrokey.
+**Description**: Implement support for the [FIDO Alliance's U2F](http://fidoalliance.org/specifications) in Nitrokey. It needs to be based on and be integrated to the given firmware. Good documentation and mature client software is available for testing.
 
 Links: [1](http://fidoalliance.org/specifications), [2](http://www.computer.org/cms/Computer.org/ComputingNow/pdfs/AuthenticationAtScale.pdf), [3](https://github.com/google/u2f-ref-code), [4](https://demo.yubico.com/u2f.php)
 
@@ -37,6 +37,8 @@ Links: [1](http://fidoalliance.org/specifications), [2](http://www.computer.org/
 * Test
 
 **Expected results**: A modified Nitrokey firmware with added U2F (dongle) functionality.
+
+**Recommendation**: This is a nicely separated project which can be implemented from the beginning to end and be tested against given client software.
 
 **Priority**: High
 
@@ -51,7 +53,7 @@ Links: [1](http://fidoalliance.org/specifications), [2](http://www.computer.org/
 * OTP tokens' length is too short to support 320 bit tokens
 * The code quality can be improved (e.g. by removing pointers)
 * The challenge-responds version of OTP called OCRA isn't supported
-The objective of this project is to fix these shortcomings.
+The objective of this project is to fix these shortcomings. 
 
 **Tasks Involved**:
 * Refactor the code and comply to [Nitrokey's code styles](https://github.com/Nitrokey/wiki/wiki/Coding-Styles)
@@ -61,6 +63,8 @@ The objective of this project is to fix these shortcomings.
 * Test
 
 **Expected results**: A modified Nitrokey firmware with improved OTP functionality. Enhanced Nitrokey App to support OCRA.
+
+**Recommendation**: This project is for students who know how good code looks like and who don't mind to dig into existing code.
 
 **Priority**: Medium
 
@@ -86,16 +90,18 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Expected results**: A modified Nitrokey firmware enhanced by secure firmware functionality. Enhanced Nitrokey App to trigger the secure firmware update.
 
+**Recommendation**: This project requires significant research and designing a solution prior to the actual implementation. Its for students who are already familiar with this type of embedded programming.
+
 **Priority**: Medium
 
 **Difficulty**: High
 
-**Relevant Knowledge**: Embedded programming, C, assembla, basic understanding of cryptography
+**Relevant Knowledge**: Embedded programming, microprocessors, C, assembla, basic understanding of cryptography
 
 
 ##Migrate One Time Passwords to GNUK
 
-**Description**: Migrate the existing One Time Password (OTP) feature to [GNUK](http://www.fsij.org/category/gnuk.html). OTP is a two-factor authentication mechanism which got some traction. It works with Gmail, Google Apps, Facebook, Dropbox, AWS and more. We implemented OTP on Nitrokey's firmware during GSOC 2012. Now we are planning to port this feature to GNUK firmware as well. GNUK will be used for a Nitrokey Light. Both systems are STM32 based.
+**Description**: Migrate the existing One Time Password (OTP) feature to [GNUK](http://www.fsij.org/category/gnuk.html). OTP is a two-factor authentication mechanism which got some traction. It works with Gmail, Google Apps, Facebook, Dropbox, AWS and more. We implemented OTP on Nitrokey's firmware during GSOC 2012. Now we are planning to port this feature to GNUK firmware as well. GNUK will be used as a basis for Nitrokey Light. Both systems are STM32 based.
 
 **Tasks Involved**:
 * Get familiar with Nitrokey's firmware and GNUK.
@@ -382,3 +388,26 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 **Difficulty**: High
 
 **Relevant Knowledge**: C, embedded programming
+
+
+##U2F Enhanced for Crypto
+
+**Description**: [U2F](http://fidoalliance.org/) is a "hot" standard for strong authentication in the web based on USB devices. Technically this involves signatures and a challenge-response protocol.
+During this project an enhancement to the U2F specification should be proposed which would enable en/decryption for JavaScript applications. This proposal should be implemented in a proof-of-concept based on [given reference code](https://github.com/google/u2f-ref-code).
+
+**Tasks Involved**: 
+* Research the given U2F specification and previous related discussion (e.g. in W3C working groups)
+* Design a solution and agree with mentor
+* Patch a [given U2F implementation](https://github.com/google/u2f-ref-code) of a virtual dongle
+* Patch a given browser support or provide browser add-on
+* Provide simple JavaScript test application to demonstrate its usage
+
+**Expected results**: Patched reference code and demo JavaScript application to demonstrate the usage.
+
+**Recommendation**: This is for students with strong architectural and abstract thinking.
+
+**Priority**: Medium
+
+**Difficulty**: High
+
+**Relevant Knowledge**: protocols, JavaScript, Cryptography
