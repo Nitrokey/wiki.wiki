@@ -4,22 +4,22 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 ##Firmware Enhancements
 * [Support for Universal 2nd Factor (U2F, FIDO Alliance)](#support-for-universal-2nd-factor-u2f-fido-alliance)
 * [One Time Password Optimization](#one-time-password-optimization)
-* Secure Firmware Update
-* Migrate One Time Passwords to GNUK
-* OpenCoin Wallet
-* Nitrokey Storage Enhancements
+* [Secure Firmware Update](#secure-firmware-update)
+* [Migrate One Time Passwords to GNUK](#migrate-one-time-passwords-to-gnuk)
+* [OpenCoin Wallet](#opencoin-wallet)
+* [Nitrokey Storage Enhancements](#nitrokey-storage-enhancements)
 
 ##Application and Integration
-* Firmware Update Functionality for Nitrokey App
-* GUI and UX Optimization
-* Nitrokey App to Support Multiple Devices
-* Port Nitrokey App to Android
-* Peaceful Coexistence of GnuPG With GNOME Keyring and Others
-* Secure eCash Server Based on MirageOS
-* OpenPGP.js Integration
-* Linux LUKS Integration
-* PKCS#11 Cluster
-* Nitrokey Device Emulation
+* [Firmware Update Functionality for Nitrokey App](#firmware-update-functionality-for-nitrokey-app)
+* [GUI and UX Optimization](#gui-and-ux-optimization)
+* [Nitrokey App to Support Multiple Devices](#nitrokey-app-to-support-multiple-devices)
+* [Port Nitrokey App to Android](#port-nitrokey-app-to-android)
+* [Peaceful Coexistence of GnuPG With GNOME Keyring and Others](#peaceful-coexistence-of-gnupg-with-gnome-keyring-and-others)
+* [Secure eCash Server Based on MirageOS](#secure-ecash-server-based-on-mirageos)
+* [OpenPGP.js Integration](#openpgpjs-integration)
+* [Linux LUKS Integration](#linux-luks-integration)
+* [PKCS#11 Cluster](#pkcs11-cluster)
+* [Nitrokey Device Emulation](#nitrokey-device-emulation)
 
 
 #Firmware Enhancements
