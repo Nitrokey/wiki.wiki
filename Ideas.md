@@ -23,7 +23,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 * [PKCS#11 Cluster](#pkcs11-cluster)
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
 * [U2F Enhanced for End-to-End Crypto](#u2f-enhanced-for-end-to-end-crypto)
-
+* [PGP-CA Bridge to Citizen ID Cards](#pgp-ca-bridge-to-citizen-id-cards)
 
 #Firmware Enhancements
 
@@ -415,7 +415,7 @@ During this project an enhancement to the U2F specification should be proposed w
 
 **Relevant Knowledge**: protocols, JavaScript, Cryptography
 
-##PGP-CA Bridges to Citizen ID Cards
+##PGP-CA Bridge to Citizen ID Cards
 **Description**: The Web of Trust is used for OpenPGP. Some official ID cards allow verifying the owners identity in the web. This project is about building a server which signs PGP keys for citizens based on their ID cards. This project utilizes another cloud service, [Skidentity](https://www.skidentity.com/en/home), which provide such verification for a number of ID cards already. The signing key will be stored on a Nitrokey which would need to be integrated. The server should be implemented with security in mind. For this it would be great but not required to use MirageOS which is written in Ocaml. 
 
 **Tasks Involved**: 
