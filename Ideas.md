@@ -1,5 +1,27 @@
 This is a collection of ideas for [Google Summer of Code](https://www.google-melange.com/). Alternatively you are welcome to submit your own ideas. Please refer to the [Getting Started](https://github.com/Nitrokey/wiki/wiki/Getting-Started) page and discuss your plans at our [development mailinglist](https://lists.nitrokey.com/mailman/listinfo/dev).
 
+#Overview
+##Firmware Enhancements
+* [Support for Universal 2nd Factor (U2F, FIDO Alliance)](#support-for-universal-2nd-factor-u2f-fido-alliance)
+* [One Time Password Optimization](#one-time-password-optimization)
+* Secure Firmware Update
+* Migrate One Time Passwords to GNUK
+* OpenCoin Wallet
+* Nitrokey Storage Enhancements
+
+##Application and Integration
+* Firmware Update Functionality for Nitrokey App
+* GUI and UX Optimization
+* Nitrokey App to Support Multiple Devices
+* Port Nitrokey App to Android
+* Peaceful Coexistence of GnuPG With GNOME Keyring and Others
+* Secure eCash Server Based on MirageOS
+* OpenPGP.js Integration
+* Linux LUKS Integration
+* PKCS#11 Cluster
+* Nitrokey Device Emulation
+
+
 #Firmware Enhancements
 
 ## Support for Universal 2nd Factor (U2F, FIDO Alliance)
@@ -37,7 +59,7 @@ The objective of this project is to fix these shortcomings.
 
 **Difficulty**: Medium
 
-##Secure firmware update
+##Secure Firmware Update
 
 **Description**: The purpose is to prevent (or make it more difficult) flashing of malicious firmware when an attacker has access to the device for a short time. Legitimate firmwares would be signed with a firmware signing key. Nitrokey would be shipped with the public signing key. User downloads a signed firmware update for their device, and loads it onto the Nitrokey. Nitrokey verifies the signature, ensuring that the firmware is authentic. If it is, the firmware updates itself, otherwise it rejects it. The entire logic might be implemented in a separate boot loader either for the current STM32-based Nitrokey Pro or for the new Nitrokey Storage which is Atmel AT43UC-based.
 
@@ -106,7 +128,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 #Application and Integration
 
-##Firmware update functionality for Nitrokey App
+##Firmware Update Functionality for Nitrokey App
 **Description**: Develop a solution to update the firmware from the Nitrokey App, so that the user doesn't need to use a third party tool for updating.
 
 **Tasks Involved**:
@@ -119,9 +141,9 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Difficulty**: Low
 
-##GUI Optimization
+##GUI and UX Optimization
 
-**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App looks a bit odd and should be improved to a perfect look and to provide a super-easy user experience. As a starting point you may want to take a look to the existing [tickets](https://www.assembla.com/spaces/cryptostick/tickets), the ones assigned to the UI.
+**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App looks a bit odd and should be improved to a perfect look and to provide a super-easy user experience (UX). As a starting point you may want to take a look to the existing [tickets](https://www.assembla.com/spaces/cryptostick/tickets), the ones assigned to the UI.
 
 **Tasks Involved**:
 * Plan how to improve the user experience; create mockups.
@@ -134,7 +156,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Difficulty**: Low
 
-##Manage multiple devices from App
+##Nitrokey App to Support Multiple Devices
 
 **Description**: Design and develop a clear solution to manage multiple Nitrokey devices from the App.
 Possible solutions could be:
@@ -151,7 +173,7 @@ Possible solutions could be:
 
 **Difficulty**: Medium
 
-##Android port
+##Port Nitrokey App to Android
 
 **Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App should be migrated to Android which includes changes to the GUI and maybe underlaying system. This is an "early stage idea" and we haven't researched it very much. [This](http://stackoverflow.com/questions/9220265/android-ssl-with-a-smart-card-through-pkcs11) and [that](http://sourceforge.net/mailarchive/forum.php?thread_name=5162D60A.2060605%40cardcontact.de&forum_name=opensc-devel) links may be a starting point and the [Guardian Project](https://guardianproject.info/) may have some thoughts on this topic too. [Seek-for-Android](https://code.google.com/p/seek-for-android/) is shipped with most NFC-capable Android phones and may be used. [OpenKeychain](http://www.openkeychain.org/) is an GPG-like Android app which works with Yubikey NFC already. It should be relatively easy to extend it to work with the Nitrokey via USB. The key questions would be what needs to be done for the App on Android to access the Nitrokey? Ideally without rooting the ROM.
 
@@ -166,9 +188,9 @@ Possible solutions could be:
 **Difficulty**: Medium
 
 
-##GnuPG to peacefully coexist with other software
+##Peaceful Coexistence of GnuPG With GNOME Keyring and Others
 
-**Description**: Currently two significant problems occur when using GnuPG with smartcards:
+**Description**: This has been a major issue in the GnuPG and smartcard ecosystem for many years. Currently two significant problems occur when using GnuPG with smartcards:
 * GnuPG takes exclusive access of the smartcard, thus all the other application cannot use it at the same time
 * There is a collision between GnuPG and gnome-keyring-daemon. The workaround until now it to kill gnome-keyring-daemon.
 
@@ -184,7 +206,7 @@ Possible solutions could be:
 **Difficulty**: Medium
 
 
-##Secure eCash Server based on MirageOS
+##Secure eCash Server Based on MirageOS
 
 [OpenCoin](http://opencoin.org/) is a related open source project to build an anonymous digital cash system. [MirageOS](http://openmirage.org/) is a unikernel for secure and small dedicated systems. This project is to implement a secure server for OpenCoin based on MirageOS and integrate the Nitrokey. The server would perform the following activities: receive a token, verify its integrity, create a new token, sign it by calling the Nitrokey, store the old token in an external DB, send back the new token.
 
@@ -201,7 +223,7 @@ Possible solutions could be:
 
 **Difficulty**: High
 
-##OpenPGPjs integration
+##OpenPGP.js Integration
 
 **Description**: This project's goal is to update a [patch for OpenPGPjs](https://github.com/ppentchev/openpgpjs) and a related [Firefox Add-on](https://github.com/ppentchev/cryptostick.webcrypto). The patch enhances [OpenPGPjs](http://openpgpjs.org/) with a smart card interface which is usable with the Nitrokey. OpenPGPjs is an Open Source OpenPGP library in JavaScript so it can be used on virtually every device. It shall implement all the needed OpenPGP functionality in a JavaScript library, to reuse it in other projects and to provide example applications and browser plugins. It should allow you to sign, encrypt, decrypt, and verify any kind of data - in particular emails - as well as managing keys. Examples are [Mailvelope](http://www.mailvelope.com/), a browser plugin supporting various webmail services, and [rc_openpgpjs](http://qnrq.se/rc_openpgpjs_ending_seven_years_of_roundcube_insecurity/) which enhances the webmail system [Roundcube](http://roundcube.net/) by email encryption capabilities. The patch being available is a working prototype which needs updates and improvements to become mature.
 
@@ -216,7 +238,7 @@ Possible solutions could be:
 **Difficulty**: Medium
 
 
-##Linux LUKS integration
+##Linux LUKS Integration
 LUKS is a file system encryption solution for Linux. It should be enhanced so that it can be unlocked with the Nitrokey. An important aspect is, that for full-disk encryption of the PC's harddrive the Nitrokey would need to be used in pre-boot stage. At the current time the way to go is not clear and you would need to do some research first before starting implementation.
 
 **Tasks involved**: 
@@ -269,7 +291,7 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 
 **Difficulty**: High
 
-##Device emulation
+##Nitrokey Device Emulation
 
 **Description**: Develop an emulated Nitrokey device. The emulated device should work as if a real device was plugged-in to the host. 
 
