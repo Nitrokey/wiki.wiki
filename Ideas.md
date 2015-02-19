@@ -414,3 +414,23 @@ During this project an enhancement to the U2F specification should be proposed w
 **Difficulty**: High
 
 **Relevant Knowledge**: protocols, JavaScript, Cryptography
+
+##PGP-CA Bridges to Citizen ID Cards
+**Description**: The Web of Trust is used for OpenPGP. Some official ID cards allow verifying the owners identity in the web. This project is about building a server which signs PGP keys for citizens based on their ID cards. This project utilizes another cloud service, [Skidentity](https://www.skidentity.com/en/home), which provide such verification for a number of ID cards already. The signing key will be stored on a Nitrokey which would need to be integrated. The server should be implemented with security in mind. For this it would be great but not required to use MirageOS which is written in Ocaml. 
+
+**Tasks Involved**: 
+* Develop use-cases, using mockups for instance.
+* Develop a policy for the key handling of the PGP-CA
+* Make yourself familiar with Skidentity's API
+* Implement the server
+* test
+
+**Expected results**: A fully working server implementation. A policy for key handling.
+
+**Recommendation**: This is for students with strong security and cryptography focus.
+
+**Priority**: Low
+
+**Difficulty**: Medium
+
+**Relevant Knowledge**: Cryptography, Web programming, preferred: Ocaml
