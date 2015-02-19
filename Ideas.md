@@ -20,6 +20,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 * [Linux LUKS Integration](#linux-luks-integration)
 * [PKCS#11 Cluster](#pkcs11-cluster)
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
+* [U2F Enhanced for End-to-End Crypto](#u2f-enhanced-for-end-to-end-crypto)
 
 
 #Firmware Enhancements
@@ -390,7 +391,7 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 **Relevant Knowledge**: C, embedded programming
 
 
-##U2F Enhanced for Crypto
+##U2F Enhanced for End-to-End Crypto
 
 **Description**: [U2F](http://fidoalliance.org/) is a "hot" standard for strong authentication in the web based on USB devices. Technically this involves signatures and a challenge-response protocol.
 During this project an enhancement to the U2F specification should be proposed which would enable en/decryption for JavaScript applications. This proposal should be implemented in a proof-of-concept based on [given reference code](https://github.com/google/u2f-ref-code).
