@@ -11,6 +11,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 
 ##Application and Integration
 * [Firmware Update Functionality for Nitrokey App](#firmware-update-functionality-for-nitrokey-app)
+* [Integrate Test Tool and Develop Test Cases](#integrate-test-tool-and-develop-test-cases)
 * [GUI and UX Optimization](#gui-and-ux-optimization)
 * [Nitrokey App to Support Multiple Devices](#nitrokey-app-to-support-multiple-devices)
 * [Port Nitrokey App to Android](#port-nitrokey-app-to-android)
@@ -182,6 +183,29 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Difficulty**: Low
 
 **Relevant Knowledge**: C++
+
+
+
+##Integrate Test Tool and Develop Test Cases
+
+**Description**: So far no proper unit tests are used. This project aims to fix the situation and to develop unit tests and end-to-end tests. The tests would be implemented and performed on the PC only and call the Nitrokey App or GnuPG. They require the Nitrokey device to be connected but would not be implemented in the firmware directly.
+
+**Tasks Involved**:
+* Select a test tool, e.g. http://cpputest.github.io/
+* Identify useful end-to-end tests
+* Identify useful unit tests of the client-side App
+* Implement the identified test cases
+* Integrate the test tool, so that tests are performed automatically after each commit.
+
+**Expected results**: A fully applicable suite of tests which covers all relevant cases, integrated into the dev/build infrastructure.
+
+**Recommendation**: For students who know about testing and don't want to dig into the embedded system.
+
+**Priority**: Medium
+
+**Difficulty**: Low
+
+**Relevant Knowledge**: C++, testing
 
 
 ##GUI and UX Optimization
