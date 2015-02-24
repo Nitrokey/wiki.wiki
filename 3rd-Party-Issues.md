@@ -1,0 +1,2 @@
+These are issues in 3rd party software which are loosely related to the Nitrokey.
+* [Enigmail: #405 Response after wrong pin](https://sourceforge.net/p/enigmail/bugs/405/)
