@@ -190,6 +190,31 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Description**: So far no proper unit tests are used. This project aims to fix the situation and to develop unit tests and end-to-end tests. The tests would be implemented and performed on the PC only and call the Nitrokey App or GnuPG. They require the Nitrokey device to be connected but would not be implemented in the firmware directly.
 
+**A first draft of relevant test cases**:
+* GnuPG
+ * Generate keys of various key sizes
+ * Import keys of various key sizes
+ * Change PINs
+ * Edit Card Preferences (e.g. name, url, language)
+ * Retrieve Card Status
+ * Reset Card
+* One Time Passwords / Password Safe
+ * Add Account
+ * Generate OTP/password
+ * Change Account
+ * Delete Account
+ * Protect by PIN
+* Storage usage
+ * Connect unencrypted volume
+ * Unlock encrypted volume
+ * Setup hidden volume
+ * Unlock hidden volume
+ * Delete volumes
+* Storage Device Configuration
+ * Flash Firmware
+ * Factory reset device
+ * Retrieve status information 
+
 **Tasks Involved**:
 * Select a test tool, e.g. http://cpputest.github.io/
 * Identify useful end-to-end tests
