@@ -341,7 +341,7 @@ Possible solutions could be:
 **Relevant Knowledge**: MirageOS, Ocaml, Web services, Basic understanding of cryptography
 
 
-##OpenPGP.js Integration
+##Mailvelope / OpenPGP.js Integration
 
 **Description**: This project's goal is to update a [patch for OpenPGPjs](https://github.com/ppentchev/openpgpjs) and a related [Firefox Add-on](https://github.com/ppentchev/cryptostick.webcrypto). The patch enhances [OpenPGPjs](http://openpgpjs.org/) with a smart card interface which is usable with the Nitrokey. OpenPGPjs is an Open Source OpenPGP library in JavaScript so it can be used on virtually every device. It shall implement all the needed OpenPGP functionality in a JavaScript library, to reuse it in other projects and to provide example applications and browser plugins. It should allow you to sign, encrypt, decrypt, and verify any kind of data - in particular emails - as well as managing keys. Examples are [Mailvelope](http://www.mailvelope.com/), a browser plugin supporting various webmail services, and [rc_openpgpjs](http://qnrq.se/rc_openpgpjs_ending_seven_years_of_roundcube_insecurity/) which enhances the webmail system [Roundcube](http://roundcube.net/) by email encryption capabilities. The patch being available is a working prototype which needs updates and improvements to become mature.
 
