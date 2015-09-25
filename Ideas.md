@@ -76,6 +76,29 @@ The objective of this project is to fix these shortcomings.
 
 **Relevant Knowledge**: Embedded programming, C, basic understanding of cryptography
 
+**Details for 320 bit tokens**:
+
+Current values, prior to change:
+* STM32: page size 1024 Byte
+* AVR: page size 512 Byte
+
+In Nitrokey Pro 2 pages are used. The layout is:
+* Global configuration: 64byte
+* 3 HOTP slots x 64byte
+* 15 TOTP slots x 64byte
+
+Details:
+* TOTP effective data usage per slot: 52 Byte
+* TOTP actual reserved space per slot: 64 Byte
+* TOTP free space per slot: 92 bit
+* TOTP secrets: 160 bit
+* for 320 bit secrets we require additional 68 bit per slot
+
+Free space: 832 bytes
+
+Flash space optimization:
+* Merging slot configuration with the "used flag" -> saves us 1 byte per slot
+* Use spare 92 bit (11.5 byte) per slot
 
 ##Secure Firmware Update
 
@@ -240,7 +263,6 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Tasks Involved**:
 * Plan how to improve the user experience; create mockups.
 * Add a "wizard" to initialize Nitrokey devices
-* Fix [tray icon issue](https://www.assembla.com/spaces/cryptostick/tickets/99#/activity/ticket:). The tray icon's appearance is 'unstable' under Ubuntu.
 * Optimize GUI
 * Test
 
