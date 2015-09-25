@@ -62,7 +62,7 @@ The objective of this project is to fix these shortcomings.
 **Tasks Involved**:
 * Refactor the code and comply to [Nitrokey's code styles](https://github.com/Nitrokey/wiki/wiki/Coding-Styles)
 * Increase the maximum length of OTP tokens to 320 bit.
-* Add [OCRA](https://tools.ietf.org/html/rfc6287) feature to OTP
+* Add [OCRA](https://tools.ietf.org/html/rfc6287) feature to OTP (You can use [LinOTP](http://linotp.org/) as a reference implementation. )
 * Update the client tool to support OCRA
 * Test
 
