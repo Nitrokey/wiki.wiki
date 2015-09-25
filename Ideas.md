@@ -277,7 +277,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 ##Nitrokey App to Support Multiple Devices
 
-**Description**: Design and develop a clear solution to manage multiple Nitrokey devices from the App.
+**Description**: Design and develop a clear solution to manage multiple Nitrokey devices from the App simulatnously.
 Possible solutions could be:
 * Multiple instances of the App. Use some system sharing mechanism to decide which device is communicating with which App instance
 * Manage from one App. This approach will need to create an abstraction of the 'device', and proper refactoring of the App will follow.
