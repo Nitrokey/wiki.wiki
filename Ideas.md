@@ -263,6 +263,9 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Tasks Involved**:
 * Plan how to improve the user experience; create mockups.
 * Add a "wizard" to initialize Nitrokey devices
+* Add a "wizard" to configure OTPs
+* Add small question mark icons next to each (OTP) setting, which displays a short explanation of the particular setting when the mouse is pointing or clicking on it. 
+* Paste OTPs directly: Users should have the configurable option: instead of copying a OTP to the clipboard the Utility should paste the selected OTP directly into the curent cursor position. 
 * Optimize GUI
 * Test
 
