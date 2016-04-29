@@ -2,6 +2,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 
 #Overview
 ##Firmware Enhancements
+* [Replacing OpenPGP Card with JavaCard](#replacing-openpgp-card-with-javacard)
 * [Support for Universal 2nd Factor (U2F, FIDO Alliance)](#support-for-universal-2nd-factor-u2f-fido-alliance)
 * [One Time Password Optimization](#one-time-password-optimization)
 * [Secure Firmware Update](#secure-firmware-update)
@@ -27,6 +28,29 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 * [PGP-CA Bridge to Citizen ID Cards](#pgp-ca-bridge-to-citizen-id-cards)
 
 #Firmware Enhancements
+
+## Replacing OpenPGP Card with JavaCard
+**Description**: JavaCard-platform may be more flexible than the current OpenPGP Card. Existing JavaCard apps should be evaluated, tested and (if required) improved. In focus are OpenPGP Card app including NFC, U2F app, OTP app.
+
+Links: [OpenPGP Card spec](http://www.g10code.com/docs/openpgp-card-2.1.pdfs)
+
+**Tasks Involved**:
+* Get familiar with JavaCard platform and development environment
+* Research existing JavaCard apps (mostly on Github)
+* Build existing apps and test it
+* Analyse the apps resource requirements
+* Integrate several of them to run in parallel
+
+**Expected results**: A set of apps for JavaCard.
+
+**Recommendation**: If you are interested in programming smart cards, this is right for you.
+
+**Priority**: High
+
+**Difficulty**: High
+
+**Relevant Knowledge**: Java, JavaCard, basic understanding of cryptography
+
 
 ## Support for Universal 2nd Factor (U2F, FIDO Alliance)
 **Description**: Implement support for the [FIDO Alliance's U2F](http://fidoalliance.org/specifications) in Nitrokey. It needs to be based on and be integrated to the given firmware. Good documentation and mature client software is available for testing.
@@ -441,7 +465,7 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 
 **Expected results**: Patches to OpenSC which enable the usage of a smart card cluster.
 
-**Priority**: Medium
+**Priority**: Low
 
 **Difficulty**: High
 
@@ -460,7 +484,7 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 
 **Expected results**: Modified Nitrokey firmware, modified GNUK and instructions how to integrate these.
 
-**Priority**: Medium
+**Priority**: Low
 
 **Difficulty**: High
 
