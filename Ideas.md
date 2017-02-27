@@ -326,12 +326,13 @@ Possible solutions could be:
 
 ##Port Nitrokey App to Android
 
-**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App should be migrated to Android which includes changes to the GUI and maybe underlaying system. This is an "early stage idea" and we haven't researched it very much. [This](http://stackoverflow.com/questions/9220265/android-ssl-with-a-smart-card-through-pkcs11) and [that](http://sourceforge.net/mailarchive/forum.php?thread_name=5162D60A.2060605%40cardcontact.de&forum_name=opensc-devel) links may be a starting point and the [Guardian Project](https://guardianproject.info/) may have some thoughts on this topic too. [Seek-for-Android](https://code.google.com/p/seek-for-android/) is shipped with most NFC-capable Android phones and may be used. [OpenKeychain](http://www.openkeychain.org/) is an GPG-like Android app which works with Yubikey NFC already. It should be relatively easy to extend it to work with the Nitrokey via USB. The key questions would be what needs to be done for the App on Android to access the Nitrokey? Ideally without rooting the ROM.
+**Description**: The Nitrokey App allows administrating and using the Nitrokey. Nitrokey App 1.0 runs on Linux, Windows and macOS and consists of a library for the device communication and a QT5-based GUI. The App should be migrated to Android which includes changes to the GUI and maybe the underlaying system. This is an "early stage idea" and we haven't researched it very much. [This](http://stackoverflow.com/questions/9220265/android-ssl-with-a-smart-card-through-pkcs11) and [that](http://sourceforge.net/mailarchive/forum.php?thread_name=5162D60A.2060605%40cardcontact.de&forum_name=opensc-devel) links may be a starting point and the [Guardian Project](https://guardianproject.info/) may have some thoughts on this topic too. Note that OpenKeychain has basic support for Nitrokey already. This project is primarily about functionality to use and manage the NK Storage.
 
 **Tasks Involved**:
 * Plan how the GUI should look like; create mockups.
 * Analyze system dependencies and necessary changes
-* Migrate the App to Android
+* Migrate libnitrokey to Android
+* Build a GUI based on libnitrokey
 * Package for F-Droid app store
 * Test
 
