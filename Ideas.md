@@ -26,6 +26,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
 * [U2F Enhanced for End-to-End Crypto](#u2f-enhanced-for-end-to-end-crypto)
 * [PGP-CA Bridge to Citizen ID Cards](#pgp-ca-bridge-to-citizen-id-cards)
+* [Fuzzy Testing with Google's OSS-Fuzz](#fuzzy-testing-with-googles-oss-fuzz)
 
 # Firmware Enhancements
 
@@ -533,3 +534,30 @@ During this project an enhancement to the U2F specification should be proposed w
 **Difficulty**: Medium
 
 **Relevant Knowledge**: Cryptography, Web programming, preferred: Ocaml
+
+## Fuzzy Testing with Google's OSS-Fuzz
+**Description**: Background: [OSS-Fuzz](https://security.googleblog.com/2017/05/oss-fuzz-five-months-later-and.html).
+
+The idea of fuzzy-testing looks appealing and it might find a use in
+libnitrokey and firmware projects. Having however hardware-based project
+it could be difficult to introduce it because of the problem of
+simulating the device's responses - fuzzy-test in its nature does
+hundreds/thousands of tests per second (so direct communication with the
+device or through networking cannot be taken into account due to
+50-100ms+ processing lag).
+
+It would be best to run simulated device on either some VM (some QEmu
+fork seems to support STM32) or compiled natively (with some additional
+communication instead of hidapi). Both ways though would require
+simulation of SIM card responses, replying with recorded ones or
+skipping SIM related tests altogether.
+
+Another idea is to write a simple mocking class representing the device
+for the libnitrokey and run fuzzy-tests against it. This would have more
+advantages of making it possible to run tests on CI servers, isolating
+from hardware and making it possible to develop a software with a device
+without having it physically, but would come with a initial cost of
+writing the mock and later updating it.
+
+
+As for Nitrokey App, I would have to see Qt GUI App automated testing first.
