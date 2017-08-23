@@ -4,4 +4,4 @@ These are issues in 3rd party software which are loosely related to the Nitrokey
 * [Firefox: #1065729 Implement the FIDO Alliance u2f javascript API](https://bugzilla.mozilla.org/show_bug.cgi?id=1065729)
 * [Ubuntu #1499783 Add udev rules for others U2F tokens](https://bugs.launchpad.net/ubuntu/+source/libu2f-host/+bug/1499783)
 * OpenKeychain: Add Nitrokey support: [#1868](https://github.com/open-keychain/open-keychain/pull/1868), [#1914](https://github.com/open-keychain/open-keychain/pull/1914), [#1936](https://github.com/open-keychain/open-keychain/issues/1936), [#1937](https://github.com/open-keychain/open-keychain/issues/1937)
-* [GNUPG: Cache-setting not supported in gnupg for smartcards yet](https://lists.gt.net/gnupg/users/81257)
+* [GNUPG: Cache-setting not supported in gnupg for smartcards yet](https://dev.gnupg.org/T3362)
