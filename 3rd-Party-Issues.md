@@ -5,4 +5,4 @@ These are issues in 3rd party software which are loosely related to the Nitrokey
 * [Ubuntu #1499783 Add udev rules for others U2F tokens](https://bugs.launchpad.net/ubuntu/+source/libu2f-host/+bug/1499783)
 * OpenKeychain: [2211](https://github.com/open-keychain/open-keychain/pull/2211)
 * GnuPG: [Cache-setting not supported in gnupg for smartcards yet](https://dev.gnupg.org/T3362), [scdaemon card-timeout option not working](https://dev.gnupg.org/T3383), [No longer prompted for pinentry-qt](https://lists.gt.net/gnupg/users/81315)
-* OpenSC: [Initialize OpenPGP via PKCS#11](https://github.com/OpenSC/OpenSC/issues/1011)
+* OpenSC: [Support for OpenPGP Card 3.3](https://github.com/OpenSC/OpenSC/issues/1215), [Initialize OpenPGP via PKCS#11](https://github.com/OpenSC/OpenSC/issues/1011)
