@@ -22,7 +22,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 * [Linux LUKS Integration](#linux-luks-integration)
 
 ## Miscellaneous
-* [Improve Support in OpenSC](improve-support-in-opensc)
+* [Improve Support in OpenSC](#improve-support-in-opensc)
 * [PKCS#11 Cluster](#pkcs11-cluster)
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
 * [U2F Enhanced for End-to-End Crypto](#u2f-enhanced-for-end-to-end-crypto)
