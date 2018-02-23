@@ -13,6 +13,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 ## Application and Integration
 * [Firmware Update Functionality for Nitrokey App](#firmware-update-functionality-for-nitrokey-app)
 * [Integrate Test Tool and Develop Test Cases](#integrate-test-tool-and-develop-test-cases)
+* [GUI for Key Generation](#gui-for-key-generation)
 * [GUI and UX Optimization](#gui-and-ux-optimization)
 * [Nitrokey App to Support Multiple Devices](#nitrokey-app-to-support-multiple-devices)
 * [Port Nitrokey App to Android](#port-nitrokey-app-to-android)
@@ -149,7 +150,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Difficulty**: High
 
-**Relevant Knowledge**: Embedded programming, microprocessors, C, assembla, basic understanding of cryptography
+**Relevant Knowledge**: Embedded programming, microprocessors, C, Assembler, basic understanding of cryptography
 
 
 ## Migrate One Time Passwords to GNUK
@@ -282,22 +283,40 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Relevant Knowledge**: C++, testing
 
 
-## GUI and UX Optimization
+## GUI for Key Generation ##
 
-**Description**: The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App looks a bit odd and should be improved to a perfect look and to provide a super-easy user experience (UX). As a starting point you may want to take a look to the existing [tickets](https://www.assembla.com/spaces/cryptostick/tickets), the ones assigned to the UI.
+**Description**: An easy-to-use and error-free way to generate keys on the device is lacking. The goal should be to implement a GUI which allows users to easily generate keys on the Nitrokey and allowing a full backup of their keys. The tool should be preferably integrated to Nitrokey App (a wizard dialogue within Nitrokey App). The tool should check if access to smart card is available or if another application (e.g. gpg-agent, scdaemon, opensc) is blocking the device. In case it should inform the user about it. Next it should display a dialogue where users can enter their personal data (e.g. name, email address) and select key characteristics (e.g. algorithm, key length, backup: yes/no). After confirmation it should start generating the keys. If backups are enabled, it should prompt the user to enter a password to encrypt the key backup. Finally it should inform the user about success (or failure) of key generation.
 
 **Tasks Involved**:
-* Plan how to improve the user experience; create mockups.
-* Add a "wizard" to initialize Nitrokey devices
-* Add a "wizard" to configure OTPs
-* Add small question mark icons next to each (OTP) setting, which displays a short explanation of the particular setting when the mouse is pointing or clicking on it. 
+* Understand Nitrokey App and 3rd party tools (e.g. GnuPG, SCDaemon, OpenSC)
+* Choose a way to communicate with the smart card (e.g. GnuPG, SCDaemon, OpenSC, pcscd, openpgp-tool, Gnuk's Python scripts, own implementation)
+* Implement and test process on different operating systems and with different tools installed.
+* Create dialogues in Nitrokey App and integrate process.
+* Add required dependencies to Nitrokey App
+
+**Expected results**: An improved Nitrokey App with wizard for easy-to-use key generation
+
+**Priority**: High
+
+**Difficulty**: Low
+
+**Relevant Knowledge**: QT and C++. An understanding of OS daemons, GnuPG and OpenSC would be helpful.
+
+
+## GUI and UX Optimization
+
+**Description**: *This idea is a collection of various sub-ideas and it is a starting point to decide for a specific topic later on.* The Nitrokey App allows administrating and using the Nitrokey. It's based on QT5 and runs on Linux, Windows and MacOS. The App's look and feel should be improved to a perfect look and to provide a super-easy user experience (UX).
+
+**Potential sub-ideas**:
+* Take a look to the existing [tickets](https://github.com/Nitrokey/nitrokey-app/issues/), the ones related to UI and UX.
+* Add a "wizard" to configure OTPs. This could including a screen reader to scan QR codes displayed in the web browser for easy configuration.
 * Paste OTPs directly: Users should have the configurable option: instead of copying a OTP to the clipboard the Utility should paste the selected OTP directly into the curent cursor position. 
-* Optimize GUI
-* Test
+* In Nitrokey App's dialogues, add small question mark icons next to each setting, which displays a short explanation of the particular setting when the mouse is pointing or clicking on it. 
+* Analyse the entire work flow, dialogues and texts and improve those with a les confusing work flow, clear language and helpful dialogues.
 
 **Expected results**: An improved Nitrokey App with awesome look and feel.
 
-**Priority**: High
+**Priority**: Medium
 
 **Difficulty**: Low
 
