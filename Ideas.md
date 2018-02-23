@@ -22,6 +22,7 @@ This is a collection of ideas for [Google Summer of Code](https://www.google-mel
 * [Linux LUKS Integration](#linux-luks-integration)
 
 ## Miscellaneous
+* [Improve Support in OpenSC](improve-support-in-opensc)
 * [PKCS#11 Cluster](#pkcs11-cluster)
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
 * [U2F Enhanced for End-to-End Crypto](#u2f-enhanced-for-end-to-end-crypto)
@@ -432,6 +433,30 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 
 
 # Miscellaneous
+
+## Improve Support in OpenSC ##
+
+**Description**: OpenSC is the dominant open source PKCS#11 and PKCS#12 framework. It has support for Nitrokey with OpenPGP Card 2. It also has basic support for the new OpenPGP Card 3 but lacks support for its new features. OpenSC should be updated to fully support OpenPGP Card 3.
+
+**Tasks Involved**: 
+* Get familiar with OpenSC and its internal OpenPGP Card driver
+* changing DOs' names and access if needed
+* adding DOs for future work
+* setting PIN length to 64 bytes
+* Adding support for Elliptic curves
+* Adding support for Managed Security Environment (MSE)
+* Testing, especially MSE
+* Incorporating feedback from OpenSC's maintainer to get changes approved
+
+**Expected results**: Several accepted pull request to OpenSC
+
+**Priority**: High
+
+**Difficulty**: Medium
+
+**Relevant Knowledge**: C, PKCS#11, smart cards
+
+**References**: [1215](https://github.com/OpenSC/OpenSC/issues/1215)
 
 ## PKCS#11 Cluster
 
