@@ -56,7 +56,7 @@ Links: [OpenPGP Card spec](http://www.g10code.com/docs/openpgp-card-2.1.pdfs)
 
 
 ## Support for Universal 2nd Factor (U2F, FIDO Alliance)
-**Description**: Implement support for the [FIDO Alliance's U2F](http://fidoalliance.org/specifications) in Nitrokey. It needs to be based on and be integrated to the given firmware. Good documentation and mature client software is available for testing.
+**Description**: Implement support for the [FIDO Alliance's U2F](http://fidoalliance.org/specifications) in Nitrokey Start, Pro, and/or Storage. It needs to be based on and be integrated to the given firmware. Good documentation and mature client software is available for testing. Firmware with FIDO U2F support for STM32 is available [here](https://github.com/gl-sergei/u2f-token). Also [Tomu](http://tomu.im/) has a [firmware](https://github.com/im-tomu/chopstx/tree/efm32/u2f) originally for STM32 (but now ported to EFM32) with FIDO U2F support.
 
 Links: [1](http://fidoalliance.org/specifications), [2](http://www.computer.org/cms/Computer.org/ComputingNow/pdfs/AuthenticationAtScale.pdf), [3](https://github.com/google/u2f-ref-code), [4](https://demo.yubico.com/u2f.php)
 
