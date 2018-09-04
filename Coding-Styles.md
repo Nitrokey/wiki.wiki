@@ -6,6 +6,16 @@
 
 ## Nitrokey's Coding Styles
 
+#### Code safety
+
+To achieve safety and speed in implementation, please follow these rules:
+- avoid variable length arrays (VLAs)
+- avoid str* family functions
+- check memory bounds for memcpy/memmove functions 
+- avoid undefined behavior 
+- do not initialize variable in case statement
+- always initialize variables with a known value
+
 #### Brackets
 Use brackets also when it is clear with no brackets for the compiler, it raises the readability:
 - Not ok `if(old_time <= new_time_minutes || old_time == 0xffffffff)`
