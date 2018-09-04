@@ -4,17 +4,21 @@
 - Reduce time for debugging, code reviewing
 - Prevent careless mistakes
 
+Details and sources are presented in the last chapter.
+
 ## Nitrokey's Coding Styles
 
 #### Code safety
 
 To achieve safety and speed in implementation, please follow these rules:
 - avoid variable length arrays (VLAs)
-- avoid str* family functions
+- avoid str* family functions (use mem* family instead)
 - check memory bounds for memcpy/memmove functions 
-- avoid undefined behavior 
+- avoid undefined behavior (eg. value overflow, underflow - be specific)
 - do not initialize variable in case statement
 - always initialize variables with a known value
+
+
 
 #### Brackets
 Use brackets also when it is clear with no brackets for the compiler, it raises the readability:
@@ -62,4 +66,9 @@ For example:
 `test_word_1  =   1234;`
 
 #### Further reading
-For further hints go to <http://users.ece.cmu.edu/~eno/coding/CCodingStandard.html>
+- Further C hints: <http://users.ece.cmu.edu/~eno/coding/CCodingStandard.html>
+- Kernel safe rules: https://developers.slashdot.org/story/18/09/01/2311248/how-linuxs-kernel-developers-make-c-less-dangerous
+- Git handling: https://github.com/Nitrokey/nitrokey-app/blob/master/CONTRIBUTING.md
+
+#### Anti-patterns
+- https://github.com/Droogans/unmaintainable-code
