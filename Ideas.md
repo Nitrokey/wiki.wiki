@@ -35,12 +35,12 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 ## Replacing OpenPGP Card with JavaCard
 **Description**: JavaCard-platform may be more flexible than the current OpenPGP Card. Existing JavaCard apps should be evaluated, tested and (if required) improved. In focus are OpenPGP Card app including NFC, U2F app, OTP app.
 
-Links: [OpenPGP Card spec](http://www.g10code.com/docs/openpgp-card-2.1.pdfs)
+Links: [OpenPGP Card spec](https://gnupg.org/ftp/specs/OpenPGP-smart-card-application-3.3.pdf)
 
 **Tasks Involved**:
 * Get familiar with JavaCard platform and development environment
-* Research existing JavaCard apps (mostly on Github)
-* Build existing apps and test it
+* Get familar with [SmartPGP](https://github.com/ANSSI-FR/SmartPGP)
+* Build SmartPGP and test it
 * Analyse the apps resource requirements
 * Integrate several of them to run in parallel
 
