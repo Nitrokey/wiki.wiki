@@ -455,18 +455,15 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 
 ## Improve Support in OpenSC ##
 
-**Description**: OpenSC is the dominant open source PKCS#11 and PKCS#12 framework. It has support for Nitrokey with OpenPGP Card 2. It also has basic support for the new OpenPGP Card 3 but lacks support for its new features. OpenSC should be updated to fully support OpenPGP Card 3.
+**Description**: OpenSC is the dominant open source PKCS#11 and PKCS#12 framework. It has support for Nitrokey with OpenPGP Card but lacks support for its new features. OpenSC should be updated to fully support OpenPGP Card 3.
 
 **Tasks Involved**: 
-* [x] Get familiar with OpenSC and its internal OpenPGP Card driver
-* [x] changing DOs' names and access if needed
-* [x] adding DOs for future work
-* [ ] setting PIN length to 64 bytes
-* [ ] Adding support for Elliptic curves
-* [x] Adding support for Managed Security Environment (MSE)
-* [x] Testing, especially MSE
-* [ ] Incorporating feedback from OpenSC's maintainer to get changes approved
-* [ ] Expand documentation regarding the new features
+* Get familiar with OpenSC and its internal OpenPGP Card driver
+* setting PIN length to 64 bytes
+* Adding support for Elliptic curves
+* Make the device's TRNG usable through OpenSC
+* Incorporating feedback from OpenSC's maintainer to get changes approved
+* Expand documentation regarding the new features
 
 **Expected results**: Several accepted pull request to OpenSC
 
@@ -475,8 +472,6 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 **Difficulty**: Medium
 
 **Relevant Knowledge**: C, PKCS#11, smart cards
-
-**References**: [1215](https://github.com/OpenSC/OpenSC/issues/1215)
 
 ## PKCS#11 Cluster
 
