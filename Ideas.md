@@ -148,6 +148,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 * The firmware compiles with Atmel's own compiler on Windows. Create Makefiles (and potentially do necessary changes to the source) so that it compiles with GCC. ([This](http://codbit.wordpress.com/avr-studio-for-linux-11-10/) might help.)
 * The encrypted volume of the Nitrokey should be automatically locked when the volume is idle for 10 minutes. Some operating systems regularly access the filesystem. An algorithm should be developed to detect when the volume is idle and unrelevant accesses to the volume should be recognized.
 * Hidden volumes should be created without damaging data on the primary encrypted volume. This requires to recognize the available areas of the volume. An algorithm should be developed to detect the maximum available space of the volume without damaging any data.
+* More bugs and enhancements are documented [here](https://github.com/Nitrokey/nitrokey-storage-firmware/issues).
 
 **Tasks Involved**: 
 * Get familiar with the firmware of Storage
