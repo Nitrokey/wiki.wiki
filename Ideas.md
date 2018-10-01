@@ -363,9 +363,9 @@ Possible solutions could be:
 **Relevant Knowledge**: MirageOS, Ocaml, Web services, Basic understanding of cryptography
 
 
-## Mailvelope / OpenPGP.js Integration
+## JavaScript / OpenPGP.js Integration
 
-**Description**: This project's goal is to update a [patch for OpenPGPjs](https://github.com/ppentchev/openpgpjs) and a related [Firefox Add-on](https://github.com/ppentchev/cryptostick.webcrypto). The patch enhances [OpenPGPjs](http://openpgpjs.org/) with a smart card interface which is usable with the Nitrokey. OpenPGPjs is an Open Source OpenPGP library in JavaScript so it can be used on virtually every device. It shall implement all the needed OpenPGP functionality in a JavaScript library, to reuse it in other projects and to provide example applications and browser plugins. It should allow you to sign, encrypt, decrypt, and verify any kind of data - in particular emails - as well as managing keys. Examples are [Mailvelope](http://www.mailvelope.com/), a browser plugin supporting various webmail services, and [rc_openpgpjs](http://qnrq.se/rc_openpgpjs_ending_seven_years_of_roundcube_insecurity/) which enhances the webmail system [Roundcube](http://roundcube.net/) by email encryption capabilities. The patch being available is a working prototype which needs updates and improvements to become mature. [Web2Native Bridge](https://github.com/cyberphone/web2native-bridge) is another similar project.
+**Description**: This project's goal is to update an old [patch for OpenPGPjs](https://github.com/ppentchev/openpgpjs) and a related [Firefox Add-on](https://github.com/ppentchev/cryptostick.webcrypto). The patch enhances [OpenPGPjs](http://openpgpjs.org/) with a smart card interface which is usable with the Nitrokey. OpenPGPjs is an Open Source OpenPGP library in JavaScript so it can be used on virtually every device. It shall implement all the needed OpenPGP functionality in a JavaScript library, to reuse it in other projects and to provide example applications and browser plugins. It should allow you to sign, encrypt, decrypt, and verify any kind of data - in particular emails - as well as managing keys. Examples are [Mailvelope](http://www.mailvelope.com/), a browser plugin supporting various webmail services, and [rc_openpgpjs](http://qnrq.se/rc_openpgpjs_ending_seven_years_of_roundcube_insecurity/) which enhances the webmail system [Roundcube](http://roundcube.net/) by email encryption capabilities. The patch being available is a working prototype which needs updates and improvements to become mature. [Web2Native Bridge](https://github.com/cyberphone/web2native-bridge) is another similar project. [WebUSB based Authentication using CCID](https://github.com/jbirkholz/webusbAuth) project is promising approach too and should be discussed.
 
 **Tasks involved**: 
 * Get familiar with OpenPGPjs and the patch
@@ -373,7 +373,7 @@ Possible solutions could be:
 * Update Firefox add-on and provide comprehensive test case
 * Submit merge request and agree with OpenPGPjs community on further changes required
 
-**Expected results**: A patch to OpenPGP.js and its Firfox Addon which enables the usage of Nitrokey devices for cryptographic operations within OpenPGP.js.
+**Expected results**: A patch to OpenPGP.js and its Firefox Addon which enables the usage of Nitrokey devices for cryptographic operations within OpenPGP.js.
 
 **Priority**: High
 
