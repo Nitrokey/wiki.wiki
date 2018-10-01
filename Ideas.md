@@ -31,6 +31,27 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 
 # Firmware Enhancements
 
+
+## JavaCard Applet for FIDO2
+**Description**: JavaCard-platform may be more flexible than the current architecture. A Javacard applet should be written to support FIDO2.
+
+**Tasks Involved**:
+* Get familiar with JavaCard platform and development environment
+* Get familar with [FIDO2 specification](https://fidoalliance.org/download/)
+* Analyze existing FIDO U2F JavaCard applet if it is a good starting point to be extended.
+* Implement the FIDO2 protocol incl. PIN authentication
+
+**Expected results**: A JavaCard applet for FIDO2
+
+**Recommendation**: If you are interested in programming smart cards, this is right for you.
+
+**Priority**: High
+
+**Difficulty**: High
+
+**Relevant Knowledge**: Java, JavaCard, basic understanding of cryptography
+
+
 ## Replacing OpenPGP Card with JavaCard
 **Description**: JavaCard-platform may be more flexible than the current OpenPGP Card. Existing JavaCard apps should be evaluated, tested and (if required) improved. In focus are OpenPGP Card app including NFC, U2F app, OTP app.
 
@@ -41,13 +62,14 @@ Links: [OpenPGP Card spec](https://gnupg.org/ftp/specs/OpenPGP-smart-card-applic
 * Get familar with [SmartPGP](https://github.com/ANSSI-FR/SmartPGP)
 * Build SmartPGP and test it
 * Analyse the apps resource requirements
+* Select Javacard applets for OTP and FIDO
 * Integrate several of them to run in parallel
 
 **Expected results**: A set of apps for JavaCard.
 
 **Recommendation**: If you are interested in programming smart cards, this is right for you.
 
-**Priority**: High
+**Priority**: medium
 
 **Difficulty**: High
 
@@ -136,7 +158,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Expected results**: A firmware and client which both together work as a secure wallet for Taler.
 
-**Priority**: Medium
+**Priority**: Low
 
 **Difficulty**: High
 
@@ -248,7 +270,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Expected results**: An improved Nitrokey App with wizard for easy-to-use key generation
 
-**Priority**: High
+**Priority**: Medium
 
 **Difficulty**: Low
 
@@ -290,7 +312,7 @@ Possible solutions could be:
 * Implement
 * Test
 
-**Priority**: Medium
+**Priority**: Low
 
 **Difficulty**: Medium
 
@@ -311,7 +333,7 @@ Possible solutions could be:
 
 **Expected results**: A (potentially feature-reduced) version of Nitrokey App which can be installed on Android.
 
-**Priority**: Medium
+**Priority**: Low
 
 **Difficulty**: Medium
 
@@ -335,7 +357,7 @@ Possible solutions could be:
 * A tested patch for GnuPG (for non-exclusive access) which is accepted by maintainer or has good chance of being accepted. This includes test convincing test results.
 * Patches to solve the GPG+gnome-keyring issue with good change of maintainers acceptance.
 
-**Priority**: High
+**Priority**: Low
 
 **Difficulty**: Medium
 
@@ -357,7 +379,7 @@ Possible solutions could be:
 
 **Expected results**: A server implementation with security in mind, which works according to the Taler spec and with its client.
 
-**Priority**: Medium
+**Priority**: Low
 
 **Difficulty**: High
 
@@ -400,7 +422,7 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 
 **Expected results**: Patches to LUKS or other related system software (e.g. PAM). Software package which includes the patched software. Instructions how to use Nitrokey with LUKS. 
 
-**Priority**: Medium
+**Priority**: Low
 
 **Difficulty**: High
 
@@ -428,6 +450,7 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 **Difficulty**: Medium
 
 **Relevant Knowledge**: C, PKCS#11, smart cards
+
 
 ## PKCS#11 Cluster
 
@@ -511,6 +534,7 @@ During this project an enhancement to the U2F specification should be proposed w
 
 **Relevant Knowledge**: protocols, JavaScript, Cryptography
 
+
 ## PGP-CA Bridge to Citizen ID Cards
 **Description**: The Web of Trust is used for OpenPGP. Some official ID cards allow verifying the owners identity in the web. This project is about building a server which signs PGP keys for citizens based on their ID cards. This project utilizes another cloud service, [Skidentity](https://www.skidentity.com/en/home), which provide such verification for a number of ID cards already. The signing key will be stored on a Nitrokey which would need to be integrated. The server should be implemented with security in mind. For this it would be great but not required to use MirageOS which is written in Ocaml. 
 
@@ -530,6 +554,7 @@ During this project an enhancement to the U2F specification should be proposed w
 **Difficulty**: Medium
 
 **Relevant Knowledge**: Cryptography, Web programming, preferred: Ocaml
+
 
 ## Fuzzy Testing
 **Description**: Background: [OSS-Fuzz](https://security.googleblog.com/2017/05/oss-fuzz-five-months-later-and.html).
@@ -557,6 +582,6 @@ writing the mock and later updating it.
 
 As for Nitrokey App, I would have to see Qt GUI App automated testing first.
 
-**Ressources:**
+**Resources:**
 * [Google's OSS-Fuzz](https://github.com/google/oss-fuzz)
 * [american fuzzy lop](http://lcamtuf.coredump.cx/afl/)
