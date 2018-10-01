@@ -25,9 +25,9 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 * [Improve Support in OpenSC](#improve-support-in-opensc)
 * [PKCS#11 Cluster](#pkcs11-cluster)
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
-* [U2F Enhanced for End-to-End Crypto](#u2f-enhanced-for-end-to-end-crypto)
+* [FIDO Enhanced for End-to-End Crypto](#fido-enhanced-for-end-to-end-crypto)
 * [PGP-CA Bridge to Citizen ID Cards](#pgp-ca-bridge-to-citizen-id-cards)
-* [Fuzzy Testing with Google's OSS-Fuzz](#fuzzy-testing-with-googles-oss-fuzz)
+* [Fuzzy Testing](#fuzzy-testing)
 
 # Firmware Enhancements
 
@@ -484,15 +484,15 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 **Relevant Knowledge**: C, embedded programming
 
 
-## U2F Enhanced for End-to-End Crypto
+## FIDO Enhanced for End-to-End Crypto
 
-**Description**: [U2F](http://fidoalliance.org/) is a "hot" standard for strong authentication in the web based on USB devices. Technically this involves signatures and a challenge-response protocol.
-During this project an enhancement to the U2F specification should be proposed which would enable en/decryption for JavaScript applications. This proposal should be implemented in a proof-of-concept based on [given reference code](https://github.com/google/u2f-ref-code).
+**Description**: [FIDO](http://fidoalliance.org/) is a "hot" standard for strong authentication in the web based on USB devices. Technically this involves signatures and a challenge-response protocol.
+During this project an enhancement to the U2F specification should be proposed which would enable en/decryption for JavaScript applications. This proposal should be implemented in a proof-of-concept based on given reference code.
 
 **Tasks Involved**: 
-* Research the given U2F specification and previous related discussion (e.g. in W3C working groups)
+* Research the given FIDO2 specification and previous related discussion (e.g. in W3C working groups)
 * Design a solution and agree with mentor
-* Patch a [given U2F implementation](https://github.com/google/u2f-ref-code) of a virtual dongle
+* Patch a [given FIDO implementation](https://github.com/google/u2f-ref-code) of a virtual dongle
 * Patch a given browser support or provide browser add-on
 * Provide simple JavaScript test application to demonstrate its usage
 
