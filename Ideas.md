@@ -2,6 +2,7 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 
 # Overview
 ## Firmware Enhancements
+* [JavaCard Applet for FIDO2](#javacard-applet-for-fido2)
 * [Replacing OpenPGP Card with JavaCard](#replacing-openpgp-card-with-javacard)
 * [Add Support for FIDO](#add-support-for-fido)
 * [Secure Firmware Update](#secure-firmware-update)
