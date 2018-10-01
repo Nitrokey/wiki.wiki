@@ -6,7 +6,7 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 * [Support for Universal 2nd Factor (U2F, FIDO Alliance)](#support-for-universal-2nd-factor-u2f-fido-alliance)
 * [Secure Firmware Update](#secure-firmware-update)
 * [Migrate One Time Passwords to GNUK](#migrate-one-time-passwords-to-gnuk)
-* [OpenCoin Wallet](#opencoin-wallet)
+* [Taler Wallet](#taler-wallet)
 * [Nitrokey Storage Enhancements](#nitrokey-storage-enhancements)
 
 ## Application and Integration
@@ -122,9 +122,9 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Relevant Knowledge**: Embedded programming, C, basic understanding of cryptography
 
 
-## OpenCoin Wallet
+## Taler Wallet
 
-**Description**: Similar to a BitCoin wallet, build a hardware wallet for OpenCoin's digital cash system. Its purpose is to protect the cash in the hardware device and render malware useless. Nitrokey Pro's STM32 or JavaCard are suggested as a hardware platform.
+**Description**: Similar to a BitCoin wallet, build a hardware wallet for [Taler](https://taler.net/)'s digital cash system. Its purpose is to protect the cash in the hardware device and render malware useless. Nitrokey Pro's STM32 or JavaCard are suggested as a hardware platform.
 
 **Tasks Involved**: 
 * Plan the architecture
@@ -133,7 +133,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 * Implement a client tool as a GUI to manage the hardware wallet
 * Test against a given server
 
-**Expected results**: A firmware and client which both together work as a secure wallet for OpenCoin.
+**Expected results**: A firmware and client which both together work as a secure wallet for Taler.
 
 **Priority**: Medium
 
@@ -343,18 +343,18 @@ Possible solutions could be:
 
 ## Secure eCash Server Based on MirageOS
 
-[OpenCoin](http://opencoin.org/) is a related open source project to build an anonymous digital cash system. [MirageOS](http://openmirage.org/) is a unikernel for secure and small dedicated systems. This project is to implement a secure server for OpenCoin based on MirageOS and integrate the Nitrokey. The server would perform the following activities: receive a token, verify its integrity, create a new token, sign it by calling the Nitrokey, store the old token in an external DB, send back the new token.
+[Taler](https://taler.net/) is a related open source project to build an anonymous digital cash system. [MirageOS](http://openmirage.org/) is a unikernel for secure and small dedicated systems. This project is to implement a secure server for Taler based on MirageOS and integrate the Nitrokey. The server would perform the following activities: receive a token, verify its integrity, create a new token, sign it by calling the Nitrokey, store the old token in an external DB, send back the new token.
 
 **Tasks Involved**:
-* Get familiar with the OpenCoin protocol and MirageOS
+* Get familiar with the Taler protocol and MirageOS
 * Agree the architecture with mentor
 * Implement the external web interfaces
 * Implement JSON parsing and token structures etc.
-* Implement SHA2 hashing and RSA signature validation, preferrable by utilizing existing libraries.
+* Implement SHA2 hashing and RSA signature validation, preferable by utilizing existing libraries.
 * Integrate Nitrokey (e.g. device driver)
 * Documentation, testing
 
-**Expected results**: A server implementation with security in mind, which works according to the OpenCoin spec and with its client.
+**Expected results**: A server implementation with security in mind, which works according to the Taler spec and with its client.
 
 **Priority**: Medium
 
