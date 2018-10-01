@@ -526,7 +526,7 @@ During this project an enhancement to the U2F specification should be proposed w
 
 **Relevant Knowledge**: Cryptography, Web programming, preferred: Ocaml
 
-## Fuzzy Testing with Google's OSS-Fuzz
+## Fuzzy Testing
 **Description**: Background: [OSS-Fuzz](https://security.googleblog.com/2017/05/oss-fuzz-five-months-later-and.html).
 
 The idea of fuzzy-testing looks appealing and it might find a use in
@@ -550,5 +550,8 @@ from hardware and making it possible to develop a software with a device
 without having it physically, but would come with a initial cost of
 writing the mock and later updating it.
 
-
 As for Nitrokey App, I would have to see Qt GUI App automated testing first.
+
+**Ressources:**
+* [Google's OSS-Fuzz](https://github.com/google/oss-fuzz)
+* [american fuzzy lop](http://lcamtuf.coredump.cx/afl/)
