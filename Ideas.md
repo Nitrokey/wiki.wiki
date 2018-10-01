@@ -169,11 +169,12 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 # Application and Integration
 
 ## Firmware Update Functionality for Nitrokey App
-**Description**: Develop a solution to update the firmware from the Nitrokey App, so that the user doesn't need to use a third party tool for updating.
+**Description**: Merge the separate [Nitrokey Update Tool](https://www.nitrokey.com/en/documentation/firmware-update-storage) to the Nitrokey App, so that the user doesn't need to use a separate tool for updating.
 
 **Tasks Involved**:
-* Until now the [dfu-programmer](https://dfu-programmer.github.io/) was used. Get familiar with it's source code and extract the needed functionality
-* Integrate the functionality into the App
+* Get familiar with Nitrokey Update Tool's source code and its dependencies
+* Integrate the functionality into the Nitrokey App
+* Add required menus and dialogues into App
 * Test
 * Add an auto-update functionality to the Nitrokey App itself. Whenever a new binary is published on the project website, the App should notify the user and (after a user confirmation) automatically update itself. This functionality should be disabled when the App is packaged as part of a Linux distribution.
 
@@ -184,7 +185,6 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Difficulty**: Low
 
 **Relevant Knowledge**: C++
-
 
 
 ## Integrate Test Tool and Develop Test Cases
