@@ -4,7 +4,6 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 ## Firmware Enhancements
 * [Replacing OpenPGP Card with JavaCard](#replacing-openpgp-card-with-javacard)
 * [Support for Universal 2nd Factor (U2F, FIDO Alliance)](#support-for-universal-2nd-factor-u2f-fido-alliance)
-* [One Time Password Optimization](#one-time-password-optimization)
 * [Secure Firmware Update](#secure-firmware-update)
 * [Migrate One Time Passwords to GNUK](#migrate-one-time-passwords-to-gnuk)
 * [OpenCoin Wallet](#opencoin-wallet)
@@ -77,55 +76,6 @@ Links: [1](http://fidoalliance.org/specifications), [2](http://www.computer.org/
 
 **Relevant Knowledge**: Embedded programming, C, basic understanding of cryptography
 
-
-## One Time Password Optimization
-
-**Description**: Our current One Time Password (OTP) implementation has a few shortcomings:
-* OTP tokens' length is too short to support 320 bit tokens
-* The code quality can be improved (e.g. by removing pointers)
-* The challenge-responds version of OTP called OCRA isn't supported
-The objective of this project is to fix these shortcomings. 
-
-**Tasks Involved**:
-* Refactor the code and comply to [Nitrokey's code styles](https://github.com/Nitrokey/wiki/wiki/Coding-Styles)
-* Increase the maximum length of OTP tokens to 320 bit.
-* Add [OCRA](https://tools.ietf.org/html/rfc6287) feature to OTP (You can use [LinOTP](http://linotp.org/) as a reference implementation. )
-* Update the client tool to support OCRA
-* Test
-
-**Expected results**: A modified Nitrokey firmware with improved OTP functionality. Enhanced Nitrokey App to support OCRA.
-
-**Recommendation**: This project is for students who know how good code looks like and who don't mind to dig into existing code.
-
-**Priority**: Medium
-
-**Difficulty**: Medium
-
-**Relevant Knowledge**: Embedded programming, C, basic understanding of cryptography
-
-**Details for 320 bit tokens**:
-
-Current values, prior to change:
-* STM32: page size 1024 Byte
-* AVR: page size 512 Byte
-
-In Nitrokey Pro 2 pages are used. The layout is:
-* Global configuration: 64byte
-* 3 HOTP slots x 64byte
-* 15 TOTP slots x 64byte
-
-Details:
-* TOTP effective data usage per slot: 52 Byte
-* TOTP actual reserved space per slot: 64 Byte
-* TOTP free space per slot: 92 bit
-* TOTP secrets: 160 bit
-* for 320 bit secrets we require additional 68 bit per slot
-
-Free space: 832 bytes
-
-Flash space optimization:
-* Merging slot configuration with the "used flag" -> saves us 1 byte per slot
-* Use spare 92 bit (11.5 byte) per slot
 
 ## Secure Firmware Update
 
