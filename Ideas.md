@@ -19,11 +19,11 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 * [Peaceful Coexistence of GnuPG With GNOME Keyring and Others](#peaceful-coexistence-of-gnupg-with-gnome-keyring-and-others)
 
 ## OCaml, MirageOS, Unikernel
-* [Improving NitroHSM](#Improving-NitroHSM)
+* [Improving NitroHSM](#improving-nitrohsm)
 * [Secure eCash Server Based on MirageOS](#secure-ecash-server-based-on-mirageos)
 
 ## Web, JavaScript
-* [Web UI for Key Management with NitroHSM](#Web-UI-for-Key-Management-with-NitroHSM)
+* [Web UI for Key Management with NitroHSM](#web-ui-for-key-management-with-nitrohsm)
 * [JavaScript Integration](#javascript-integration)
 
 ## Miscellaneous
