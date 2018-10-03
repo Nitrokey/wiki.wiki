@@ -10,21 +10,27 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 * [Taler Wallet](#taler-wallet)
 * [Nitrokey Storage Enhancements](#nitrokey-storage-enhancements)
 
-## Application and Integration
+## Application and GUI
 * [Firmware Update Functionality for Nitrokey App](#firmware-update-functionality-for-nitrokey-app)
-* [Integrate Test Tool and Develop Test Cases](#integrate-test-tool-and-develop-test-cases)
 * [GUI for Key Generation](#gui-for-key-generation)
 * [GUI and UX Optimization](#gui-and-ux-optimization)
 * [Nitrokey App to Support Multiple Devices](#nitrokey-app-to-support-multiple-devices)
 * [Port Nitrokey App to Android](#port-nitrokey-app-to-android)
 * [Peaceful Coexistence of GnuPG With GNOME Keyring and Others](#peaceful-coexistence-of-gnupg-with-gnome-keyring-and-others)
+
+## OCaml, MirageOS, Unikernel
+* [Improving NitroHSM](#Improving-NitroHSM)
 * [Secure eCash Server Based on MirageOS](#secure-ecash-server-based-on-mirageos)
+
+## Web, JavaScript
+* [Web UI for Key Management with NitroHSM](#Web-UI-for-Key-Management-with-NitroHSM)
 * [JavaScript Integration](#javascript-integration)
-* [Linux LUKS Integration](#linux-luks-integration)
 
 ## Miscellaneous
+* [Linux LUKS Integration](#linux-luks-integration)
 * [Improve Support in OpenSC](#improve-support-in-opensc)
 * [PKCS#11 Cluster](#pkcs11-cluster)
+* [Integrate Test Tool and Develop Test Cases](#integrate-test-tool-and-develop-test-cases)
 * [Nitrokey Device Emulation](#nitrokey-device-emulation)
 * [FIDO Enhanced for End-to-End Crypto](#fido-enhanced-for-end-to-end-crypto)
 * [PGP-CA Bridge to Citizen ID Cards](#pgp-ca-bridge-to-citizen-id-cards)
@@ -190,7 +196,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 **Relevant Knowledge**: Embedded programming, C, good algorithmic thinking
 
 
-# Application and Integration
+# Application and GUI
 
 ## Firmware Update Functionality for Nitrokey App
 **Description**: Merge the separate [Nitrokey Update Tool](https://www.nitrokey.com/en/documentation/firmware-update-storage) to the Nitrokey App, so that the user doesn't need to use a separate tool for updating.
@@ -210,52 +216,6 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 **Relevant Knowledge**: C++
 
-
-## Integrate Test Tool and Develop Test Cases
-
-**Description**: So far no proper unit tests are used. This project aims to fix the situation and to develop unit tests and end-to-end tests. The tests would be implemented and performed on the PC only and call the Nitrokey App or GnuPG. They require the Nitrokey device to be connected but would not be implemented in the firmware directly.
-
-**A first draft of relevant test cases**:
-* GnuPG
- * Generate keys of various key sizes
- * Import keys of various key sizes
- * Change PINs
- * Edit Card Preferences (e.g. name, url, language)
- * Retrieve Card Status
- * Reset Card
-* One Time Passwords / Password Safe
- * Add Account
- * Generate OTP/password
- * Change Account
- * Delete Account
- * Protect by PIN
-* Storage usage
- * Connect unencrypted volume
- * Unlock encrypted volume
- * Setup hidden volume
- * Unlock hidden volume
- * Delete volumes
-* Storage Device Configuration
- * Flash Firmware
- * Factory reset device
- * Retrieve status information 
-
-**Tasks Involved**:
-* Select a test tool, e.g. http://cpputest.github.io/
-* Identify useful end-to-end tests
-* Identify useful unit tests of the client-side App
-* Implement the identified test cases
-* Integrate the test tool, so that tests are performed automatically after each commit.
-
-**Expected results**: A fully applicable suite of tests which covers all relevant cases, integrated into the dev/build infrastructure.
-
-**Recommendation**: For students who know about testing and don't want to dig into the embedded system.
-
-**Priority**: Medium
-
-**Difficulty**: Low
-
-**Relevant Knowledge**: C++, testing
 
 
 ## GUI for Key Generation ##
@@ -365,6 +325,22 @@ Possible solutions could be:
 **Relevant Knowledge**: C, Linux
 
 
+# OCaml, MirageOS, Unikernel
+
+## Improving NitroHSM
+
+**Description**: [NitroHSM/keyfender](https://www.nitrokey.com/products/nitrohsm) is a HSM software implementation written in type-safe OCaml and build into a unikernel with MirageOS. These properties allow to build highly-secure systems. At the current stage the implementation is a working prototype and needs to be improved and enhanced on various angles. Please contact us if you are interested in working on NitroHSM.
+
+**Tasks Involved**:
+* Get familiar with OCaml, MirageOS
+
+**Priority**: High
+
+**Difficulty**: Medium
+
+**Relevant Knowledge**: Functional Programming
+
+
 ## Secure eCash Server Based on MirageOS
 
 [Taler](https://taler.net/) is a related open source project to build an anonymous digital cash system. [MirageOS](http://openmirage.org/) is a unikernel for secure and small dedicated systems. This project is to implement a secure server for Taler based on MirageOS and integrate the Nitrokey. The server would perform the following activities: receive a token, verify its integrity, create a new token, sign it by calling the Nitrokey, store the old token in an external DB, send back the new token.
@@ -385,6 +361,24 @@ Possible solutions could be:
 **Difficulty**: High
 
 **Relevant Knowledge**: MirageOS, Ocaml, Web services, Basic understanding of cryptography
+
+
+# Web, JavaScript
+
+## Web UI for Key Management with NitroHSM
+
+**Description**: [NitroHSM/keyfender](https://www.nitrokey.com/products/nitrohsm) is a HSM software implementation to generate, import, store, and use cryptographic keys. It provides a REST API which can be used by a Web application for managing keys and to configure the system. An early prototype of the Web UI has been written with [vue.js](https://vuejs.org/). This prototype should be enhanced to cover the entire REST API.
+
+**Tasks Involved**:
+* Get familiar with vue.js and NitroHSM's API
+* Draft UI and UX
+* Incrementally implement available API calls
+
+**Priority**: High
+
+**Difficulty**: Low
+
+**Relevant Knowledge**: JavaScript, REST
 
 
 ## JavaScript Integration
@@ -410,6 +404,8 @@ Possible solutions could be:
 **Relevant Knowledge**: JavaScript, Firefox add-ons, basic understanding of cryptography
 
 
+# Miscellaneous
+
 ## Linux LUKS Integration
 LUKS is a file system encryption solution for Linux. It should be enhanced so that it can be unlocked with the Nitrokey. An important aspect is, that for full-disk encryption of the PC's harddrive the Nitrokey would need to be used in pre-boot stage. At the current time the way to go is not clear and you would need to do some research first before starting implementation.
 
@@ -429,8 +425,6 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 
 **Relevant Knowledge**: C, Linux
 
-
-# Miscellaneous
 
 ## Improve Support in OpenSC ##
 
@@ -492,6 +486,53 @@ The wrapper should utilize OpenSC (link the PKCS11 driver). In fact PKCS#11 Help
 **Difficulty**: High
 
 **Relevant Knowledge**: C, smart cards
+
+
+## Integrate Test Tool and Develop Test Cases
+
+**Description**: So far no proper unit tests are used. This project aims to fix the situation and to develop unit tests and end-to-end tests. The tests would be implemented and performed on the PC only and call the Nitrokey App or GnuPG. They require the Nitrokey device to be connected but would not be implemented in the firmware directly.
+
+**A first draft of relevant test cases**:
+* GnuPG
+ * Generate keys of various key sizes
+ * Import keys of various key sizes
+ * Change PINs
+ * Edit Card Preferences (e.g. name, url, language)
+ * Retrieve Card Status
+ * Reset Card
+* One Time Passwords / Password Safe
+ * Add Account
+ * Generate OTP/password
+ * Change Account
+ * Delete Account
+ * Protect by PIN
+* Storage usage
+ * Connect unencrypted volume
+ * Unlock encrypted volume
+ * Setup hidden volume
+ * Unlock hidden volume
+ * Delete volumes
+* Storage Device Configuration
+ * Flash Firmware
+ * Factory reset device
+ * Retrieve status information 
+
+**Tasks Involved**:
+* Select a test tool, e.g. http://cpputest.github.io/
+* Identify useful end-to-end tests
+* Identify useful unit tests of the client-side App
+* Implement the identified test cases
+* Integrate the test tool, so that tests are performed automatically after each commit.
+
+**Expected results**: A fully applicable suite of tests which covers all relevant cases, integrated into the dev/build infrastructure.
+
+**Recommendation**: For students who know about testing and don't want to dig into the embedded system.
+
+**Priority**: Medium
+
+**Difficulty**: Low
+
+**Relevant Knowledge**: C++, testing
 
 
 ## Nitrokey Device Emulation
