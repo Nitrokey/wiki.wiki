@@ -383,6 +383,16 @@ Possible solutions could be:
 
 # Web, JavaScript
 
+## FIDO2-Based Password Manager as Browser Add-On
+**Description**: Same as the idea [use FIDO2 as password manager](#use-fido2-as-password-manager) but as a browser add-on instead of an integration to Nitrokey App. The browser add-on should utilize WebAuthn interface and should support most current browsers.
+
+**Priority**: High
+
+**Difficulty**: Medium
+
+**Relevant Knowledge**: JavaScript, FIDO2, cryptography
+
+
 ## Web UI for Key Management with NitroHSM
 
 **Description**: [NitroHSM/keyfender](https://www.nitrokey.com/products/nitrohsm) is a HSM software implementation to generate, import, store, and use cryptographic keys. It provides a REST API which can be used by a Web application for managing keys and to configure the system. An early prototype of the Web UI has been written with [vue.js](https://vuejs.org/). This prototype should be enhanced to cover the entire REST API.
