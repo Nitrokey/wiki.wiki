@@ -24,7 +24,7 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 * [Secure eCash Server Based on MirageOS](#secure-ecash-server-based-on-mirageos)
 
 ## Web, JavaScript
-* [FDIO2-Based Password Manager as Browser Add-On](#fido2-based-password-manager-as-browser-add-on)
+* [FIDO2-Based Password Manager as Browser Add-On](#fido2-based-password-manager-as-browser-add-on)
 * [Web UI for Key Management with NitroHSM](#web-ui-for-key-management-with-nitrohsm)
 * [JavaScript Integration](#javascript-integration)
 
