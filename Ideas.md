@@ -11,6 +11,7 @@ This is a collection of ideas for student projects. Alternatively you are welcom
 * [Nitrokey Storage Enhancements](#nitrokey-storage-enhancements)
 
 ## Application and GUI
+* [Use FIDO2 as Password Manager](#use-fido2-as-password-manager)
 * [Firmware Update Functionality for Nitrokey App](#firmware-update-functionality-for-nitrokey-app)
 * [GUI for Key Generation](#gui-for-key-generation)
 * [GUI and UX Optimization](#gui-and-ux-optimization)
@@ -197,6 +198,23 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 
 # Application and GUI
+
+## Use FIDO2 as Password Manager
+
+**Description**: FIDO2 is a protocol where token sign authentication requests with side-specific private keys. This mechanism should be exploited to generate site-specific passwords. Similarly to a master password scheme with the difference, that FIDO2 uses one key per site. Goal of this project is to integrate such solution into Nitrokey App which utilizes a FIDO2-compatible device as a password store for websites (and applications) which don't support FIDO2 but which require ordinary static passwords.
+
+**Tasks Involved**:
+* Get familiar with FIDO2, Qt, and Nitrokey App
+* Utilize a given library to interact with the FIDO2 device
+* Design a solution to derive the static passwords as described
+* Draft the GUI and integrate that solution into Nitrokey App
+
+**Priority**: High
+
+**Difficulty**: Medium
+
+**Relevant Knowledge**: C++, Qt, FIDO, cryptography
+
 
 ## Firmware Update Functionality for Nitrokey App
 **Description**: Merge the separate [Nitrokey Update Tool](https://www.nitrokey.com/en/documentation/firmware-update-storage) to the Nitrokey App, so that the user doesn't need to use a separate tool for updating.
