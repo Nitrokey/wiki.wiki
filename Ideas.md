@@ -462,10 +462,13 @@ LUKS is a file system encryption solution for Linux. It should be enhanced so th
 **Tasks Involved**: 
 * Get familiar with OpenSC and its internal OpenPGP Card driver
 * setting PIN length to 64 bytes
-* Adding support for Elliptic curves
 * Make the device's TRNG usable through OpenSC
 * Incorporating feedback from OpenSC's maintainer to get changes approved
 * Expand documentation regarding the new features
+* Support multiple certs (see [#1339](https://github.com/OpenSC/OpenSC/issues/1399))
+
+**Tasks done so far**:
+* Adding support for Elliptic curves [#1506](https://github.com/OpenSC/OpenSC/pull/1506)
 
 **Expected results**: Several accepted pull request to OpenSC
 
