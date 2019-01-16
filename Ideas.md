@@ -202,7 +202,7 @@ Links: [1](https://code.google.com/p/stm32bootloader/), [2](https://www.mikrocon
 
 ## Use FIDO2 as Password Manager
 
-**Description**: FIDO2 is a protocol where token sign authentication requests with side-specific private keys. This mechanism should be exploited to generate site-specific passwords. Similarly to a master password scheme with the difference, that FIDO2 uses one key per site. Goal of this project is to integrate such solution into Nitrokey App which utilizes a FIDO2-compatible device as a password store for websites (and applications) which don't support FIDO2 but which require ordinary static passwords.
+**Description**: FIDO2 is a protocol where token sign authentication requests with side-specific private keys. This mechanism should be exploited to generate site-specific passwords. Similarly to a [master password scheme](https://masterpassword.app/) with the difference, that FIDO2 uses one key per site. Goal of this project is to integrate such solution into Nitrokey App which utilizes a FIDO2-compatible device as a password store for websites (and applications) which don't support FIDO2 but which require ordinary static passwords.
 
 **Tasks Involved**:
 * Get familiar with FIDO2, Qt, and Nitrokey App
