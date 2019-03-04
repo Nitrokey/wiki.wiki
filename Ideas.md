@@ -436,7 +436,7 @@ Possible solutions could be:
 # Miscellaneous
 
 ## Linux LUKS Integration
-LUKS is a file system encryption solution for Linux. It should be enhanced so that it can be unlocked with the Nitrokey. An important aspect is, that for full-disk encryption of the PC's harddrive the Nitrokey would need to be used in pre-boot stage. At the current time the way to go is not clear and you would need to do some research first before starting implementation.
+LUKS is a file system encryption solution for Linux. It should be enhanced so that it can be unlocked with the Nitrokey. An important aspect is, that for full-disk encryption of the PC's harddrive the Nitrokey would need to be used in pre-boot stage. At the current time the way to go is not clear and you would need to do some research first before starting implementation. [See also](https://github.com/artosan/nitroluks)
 
 **Tasks involved**: 
 * Research and evaluate existing options. (e.g. [TokenTube](http://sourceforge.net/projects/tokentube/) is a pre-boot enhancement to LUKS.)
