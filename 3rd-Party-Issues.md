@@ -8,3 +8,4 @@ These are issues in 3rd party software which are loosely related to the Nitrokey
 * PrivacyIDEA: [Manage PGP keys on Nitrokeys](https://github.com/privacyidea/privacyidea/issues/791)
 * OpenVPN: No PIN prompt ([Windows](https://community.openvpn.net/openvpn/ticket/740), [systemd](https://community.openvpn.net/openvpn/ticket/538), [Red Hat](https://bugzilla.redhat.com/show_bug.cgi?id=1432152), [OpenSUSE](https://build.opensuse.org/request/show/731645), [Debian](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=940727), [askpin](https://github.com/OpenVPN/openvpn/pull/130)). No system-wide or default PKCS#11 provider ([ticket](https://community.openvpn.net/openvpn/ticket/490)). [NetworkManager](https://gitlab.gnome.org/GNOME/NetworkManager-openvpn/issues/29)
 * Vorta (BorgBackup): [365](https://github.com/borgbase/vorta/issues/365)
+* KeePassXC: [Add OpenPGP / assymetric encryption support](https://github.com/svenseeberg/keepassxc/pull/2)
